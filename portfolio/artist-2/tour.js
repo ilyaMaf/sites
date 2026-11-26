@@ -67,12 +67,14 @@ export function start(site) {
   });
 
   // ---- countdown -----------------------------------------------------------
+  // site.digits draws numbers its own way (pixel squares on artist-2); only touch the DOM when a value changes.
+  const put = (el, v) => { if (el.dataset.v === v) return; el.dataset.v = v; site.digits ? site.digits(el, v) : (el.textContent = v); };
   const target = () => (mine?.show && !mine.show.past ? mine.show : nextShow(shows));
   function tick() {
     const s = target();
     if (!s) { $("[data-cd-label]").textContent = "Тур завершён. Спасибо, что были с нами"; return; }
     const c = countdown(s.start);
-    for (const k of "dhms") $(`[data-cd-${k}]`).textContent = String(c[k]).padStart(2, "0");
+    for (const k of "dhms") put($(`[data-cd-${k}]`), String(c[k]).padStart(2, "0"));
     $("[data-cd-label]").textContent = (s.live ? "Идёт сейчас · " : mine?.show === s ? "Ваш концерт · " : "Ближайший концерт · ") + `${s.city}, ${dateShort(s)}`;
   }
   tick();
@@ -178,7 +180,7 @@ function buildMap(site, shows) {
     ${seq.map((s) => { const [x, y] = pts[s.i], lab = cfg.labels?.[s.city] ?? "r";
       const [tx, ty, anchor] = lab === "l" ? [x - 12, y + 4, "end"] : lab === "t" ? [x, y - 12, "middle"] : lab === "b" ? [x, y + 20, "middle"] : [x + 12, y + 4, "start"];
       return `<g class="city${s.past ? " was" : ""}" data-city="${s.city}" tabindex="0" role="button" aria-label="${s.city}">
-        <circle class="halo" cx="${x}" cy="${y}" r="16"/>${mark(x, y, cfg.city)}<text x="${tx}" y="${ty}" text-anchor="${anchor}">${s.city}</text></g>`; }).join("")}
+        ${cfg.dot === "square" ? `<rect class="halo" x="${x - 14}" y="${y - 14}" width="28" height="28"/>` : `<circle class="halo" cx="${x}" cy="${y}" r="16"/>`}${mark(x, y, cfg.city)}<text x="${tx}" y="${ty}" text-anchor="${anchor}">${s.city}</text></g>`; }).join("")}
   </svg>`;
   const svg = $("svg", box), route = $(".route", svg);
   route.style.strokeDashoffset = 1;

@@ -9,7 +9,7 @@
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Tiny5&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add("js")</script>
   <script type="module" src="site.js"></script>
@@ -22,7 +22,7 @@
       <a href="#dates">Даты</a><a href="#map">Карта</a><a href="#music">Альбом</a><a href="#merch">Мерч</a>
     </nav>
     <button class="nav__cart" type="button" data-cart-open aria-label="Корзина">
-      <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 4h3l2 11h11l2-8H7" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8" y="18" width="3" height="3" fill="currentColor"/><rect x="16" y="18" width="3" height="3" fill="currentColor"/></svg>
+      <i data-icon="cart"></i>
       <span class="nav__count" data-cart-count hidden>0</span>
     </button>
   </header>
@@ -54,15 +54,15 @@
         </div>
         <span class="sticker sticker--new" data-sticker style="--r:-9deg; --d:.5s; top:-4%; left:-6%">новая дата!<small>Тюмень</small></span>
         <span class="sticker sticker--sold" data-sticker style="--r:7deg; --d:.75s; top:30%; right:-7%">SOLD OUT<small>Челябинск</small></span>
-        <span class="sticker sticker--round" data-sticker style="--r:-14deg; --d:1s; bottom:-7%; left:-9%">15<small>городов</small></span>
-        <span class="sticker sticker--star" data-sticker style="--r:12deg; --d:1.2s; bottom:-5%; right:8%" aria-hidden="true">★</span>
+        <span class="sticker sticker--round" data-sticker style="--r:0deg; --d:1s; bottom:-7%; left:-9%"><span data-px="15"></span><small>городов</small></span>
+        <span class="sticker sticker--star" data-sticker style="--r:0deg; --d:1.2s; bottom:-5%; right:8%" aria-hidden="true"><i data-icon="star"></i></span>
       </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span>★ ЗАГРУЗКА 99% ★ КАЛИНИНГРАД → ХАБАРОВСК ★ НОВАЯ ДАТА: ТЮМЕНЬ ★ АЛЬБОМ УЖЕ ВЕЗДЕ ★ НЕ ВЫКЛЮЧАЙТЕ КОМПЬЮТЕР&nbsp;</span>
-        <span>★ ЗАГРУЗКА 99% ★ КАЛИНИНГРАД → ХАБАРОВСК ★ НОВАЯ ДАТА: ТЮМЕНЬ ★ АЛЬБОМ УЖЕ ВЕЗДЕ ★ НЕ ВЫКЛЮЧАЙТЕ КОМПЬЮТЕР&nbsp;</span>
+        <span><i data-icon="star"></i> ЗАГРУЗКА 99% <i data-icon="star"></i> КАЛИНИНГРАД — ХАБАРОВСК <i data-icon="star"></i> НОВАЯ ДАТА: ТЮМЕНЬ <i data-icon="star"></i> АЛЬБОМ УЖЕ ВЕЗДЕ <i data-icon="star"></i> НЕ ВЫКЛЮЧАЙТЕ КОМПЬЮТЕР</span>
+        <span><i data-icon="star"></i> ЗАГРУЗКА 99% <i data-icon="star"></i> КАЛИНИНГРАД — ХАБАРОВСК <i data-icon="star"></i> НОВАЯ ДАТА: ТЮМЕНЬ <i data-icon="star"></i> АЛЬБОМ УЖЕ ВЕЗДЕ <i data-icon="star"></i> НЕ ВЫКЛЮЧАЙТЕ КОМПЬЮТЕР</span>
       </div>
     </div>
 
@@ -74,7 +74,7 @@
             <div class="near__ctrl">
               <label class="select"><span class="sr">Ваш город</span><select data-city></select></label>
               <button class="btn btn--ghost" type="button" data-geo>
-                <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path d="M11 2h2v5h-2zM11 17h2v5h-2zM2 11h5v2H2zM17 11h5v2h-5z" fill="currentColor"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/></svg>
+                <i data-icon="geo"></i>
                 Определить
               </button>
             </div>
@@ -114,9 +114,9 @@
             <div class="player__side">
               <ol class="tracks" data-tracks></ol>
               <div class="ctrl">
-                <button class="ctrl__b" type="button" data-prev aria-label="Предыдущий трек"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path d="M5 5h3v14H5zM19 5v14l-9-7z" fill="currentColor"/></svg></button>
-                <button class="ctrl__b ctrl__play" type="button" data-play aria-label="Слушать"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path class="i-play" d="M7 4l13 8-13 8z" fill="currentColor"/><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg></button>
-                <button class="ctrl__b" type="button" data-next aria-label="Следующий трек"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path d="M16 5h3v14h-3zM5 5v14l9-7z" fill="currentColor"/></svg></button>
+                <button class="ctrl__b" type="button" data-prev aria-label="Предыдущий трек"><i data-icon="prev"></i></button>
+                <button class="ctrl__b ctrl__play" type="button" data-play aria-label="Слушать"><i data-icon="play" data-cls="i-play"></i><i data-icon="pause" data-cls="i-pause"></i></button>
+                <button class="ctrl__b" type="button" data-next aria-label="Следующий трек"><i data-icon="next"></i></button>
                 <input class="ctrl__seek" type="range" min="0" max="1000" value="0" data-seek aria-label="Позиция в треке">
                 <span class="ctrl__t" data-dur>0:00</span>
               </div>
@@ -142,10 +142,10 @@
   </footer>
 
   <div class="dock" aria-label="Плеер">
-    <button class="ctrl__b ctrl__play" type="button" data-play aria-label="Слушать"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path class="i-play" d="M7 4l13 8-13 8z" fill="currentColor"/><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg></button>
+    <button class="ctrl__b ctrl__play" type="button" data-play aria-label="Слушать"><i data-icon="play" data-cls="i-play"></i><i data-icon="pause" data-cls="i-pause"></i></button>
     <p class="dock__t"><b data-np></b><span>ЛИЛИ ПИКС</span></p>
     <canvas class="dock__viz" data-viz data-mini aria-hidden="true"></canvas>
-    <button class="ctrl__b" type="button" data-next aria-label="Следующий трек"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path d="M16 5h3v14h-3zM5 5v14l9-7z" fill="currentColor"/></svg></button>
+    <button class="ctrl__b" type="button" data-next aria-label="Следующий трек"><i data-icon="next"></i></button>
     <span class="dock__prog" aria-hidden="true"></span>
   </div>
 
@@ -179,7 +179,7 @@
           <label><input type="radio" name="when" value="в день концерта утром"><span>В день концерта</span></label>
         </fieldset>
         <button class="btn btn--wide" type="button" data-r-go>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L20 4l-3 16-5-4-3 3v-5l9-8-11 6z" fill="currentColor"/></svg>
+          <i data-icon="plane"></i>
           Подписаться в Telegram
         </button>
       </div>
