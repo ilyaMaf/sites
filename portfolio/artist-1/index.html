@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>УЛЬТРАТОК: тур «Нет сигнала» 2026–2027</title>
+  <meta name="description" content="УЛЬТРАТОК, тур «Нет сигнала»: 15 концертов от Владивостока до Москвы. Даты, карта тура, ближайший к вам концерт, альбом и мерч.">
+  <meta name="theme-color" content="#08060F">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#dates">К датам тура</a>
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Ультраток, наверх">
+      <img src="img/logo.svg" alt="" width="28" height="28"><span>УЛЬТРАТОК</span>
+    </a>
+    <nav aria-label="Разделы">
+      <a href="#dates">Даты</a><a href="#map">Карта</a><a href="#music">Альбом</a><a href="#merch">Мерч</a>
+    </nav>
+    <button class="nav__cart" type="button" data-cart-open aria-label="Корзина">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span class="nav__count" data-cart-count hidden>0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <canvas class="hero__cover" data-cover aria-hidden="true"></canvas>
+      <div class="hero__scan" aria-hidden="true"></div>
+      <div class="hero__in">
+        <p class="hero__kicker">ТУР 2026—2027 · 15 КОНЦЕРТОВ · 14 ГОРОДОВ</p>
+        <h1 class="logo" data-glitch data-text="УЛЬТРАТОК">УЛЬТРАТОК</h1>
+        <p class="hero__tour">тур «Нет сигнала»</p>
+        <div class="cd" aria-live="off">
+          <p class="cd__label" data-cd-label>Ближайший концерт</p>
+          <div class="cd__grid">
+            <span><b data-cd-d>00</b><small>дней</small></span>
+            <span><b data-cd-h>00</b><small>часов</small></span>
+            <span><b data-cd-m>00</b><small>минут</small></span>
+            <span><b data-cd-s>00</b><small>секунд</small></span>
+          </div>
+        </div>
+        <div class="hero__acts">
+          <a class="btn" href="#dates">Билеты</a>
+          <button class="btn btn--ghost" type="button" data-remind>Напомнить о концерте</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>НЕТ СИГНАЛА ✕ ВЛАДИВОСТОК → МОСКВА ✕ НОВЫЙ АЛЬБОМ УЖЕ В СЕТИ ✕ ВТОРАЯ ДАТА В МОСКВЕ ✕ ДЕРЖИТЕ ВОЛНУ ✕&nbsp;</span>
+        <span>НЕТ СИГНАЛА ✕ ВЛАДИВОСТОК → МОСКВА ✕ НОВЫЙ АЛЬБОМ УЖЕ В СЕТИ ✕ ВТОРАЯ ДАТА В МОСКВЕ ✕ ДЕРЖИТЕ ВОЛНУ ✕&nbsp;</span>
+      </div>
+    </div>
+
+    <section class="near" aria-labelledby="near-h">
+      <div class="wrap near__in">
+        <h2 id="near-h" class="near__h">Ближайший к вам</h2>
+        <div class="near__ctrl">
+          <label class="select"><span class="sr">Ваш город</span><select data-city></select></label>
+          <button class="btn btn--ghost" type="button" data-geo>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            Определить
+          </button>
+        </div>
+        <p class="near__out" data-near-out aria-live="polite">Выберите город или разрешите геолокацию: ближайшая дата поднимется наверх списка.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="dates" aria-labelledby="dates-h">
+      <div class="wrap">
+        <div class="sec__head rv"><h2 id="dates-h">Даты</h2><p class="sec__sub">Прошедшие концерты гаснут внизу списка. Время местное.</p></div>
+        <ol class="dates" data-dates></ol>
+      </div>
+    </section>
+
+    <section class="sec sec--map" id="map" aria-labelledby="map-h">
+      <div class="wrap">
+        <div class="sec__head rv"><h2 id="map-h">Маршрут</h2><p class="sec__sub">Город на карте: дата, площадка и билеты.</p></div>
+        <div class="map">
+          <div class="map__svg" data-map></div>
+          <div class="map-card" data-map-card aria-live="polite"><p class="map-card__hint">Точки загораются по порядку тура. Нажмите на город, чтобы увидеть дату и площадку.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="music" aria-labelledby="music-h">
+      <div class="wrap music">
+        <div class="music__art rv">
+          <canvas class="music__viz" data-viz aria-hidden="true"></canvas>
+          <p class="music__np"><span>Сейчас</span> <b data-np></b></p>
+        </div>
+        <div class="music__side rv">
+          <h2 id="music-h">Альбом «Нет сигнала»</h2>
+          <p class="sec__sub">Демо-треки синтезируются прямо в браузере.</p>
+          <ol class="tracks" data-tracks></ol>
+          <div class="ctrl">
+            <button class="ctrl__b" type="button" data-prev aria-label="Предыдущий трек"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5L9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="ctrl__b ctrl__play" type="button" data-play aria-label="Слушать"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5l12 7-12 7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+            <button class="ctrl__b" type="button" data-next aria-label="Следующий трек"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <span class="ctrl__t" data-pos>0:00</span>
+            <input class="ctrl__seek" type="range" min="0" max="1000" value="0" data-seek aria-label="Позиция в треке">
+            <span class="ctrl__t" data-dur>0:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="merch" aria-labelledby="merch-h">
+      <div class="wrap">
+        <div class="sec__head rv"><h2 id="merch-h">Мерч тура</h2><p class="sec__sub">Доставка по России, бесплатно от 7 000 ₽. Или заберите на концерте.</p></div>
+        <ul class="merch" data-merch></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p class="foot__logo">УЛЬТРАТОК</p>
+      <p>Демо-сайт для портфолио. Артист, тур, площадки и треки вымышлены, совпадения случайны. Билеты и мерч не продаются.</p>
+    </div>
+  </footer>
+
+  <div class="dock" aria-label="Плеер">
+    <button class="ctrl__b ctrl__play" type="button" data-play aria-label="Слушать"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5l12 7-12 7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+    <p class="dock__t"><b data-np></b><span>УЛЬТРАТОК</span></p>
+    <canvas class="dock__viz" data-viz data-mini aria-hidden="true"></canvas>
+    <button class="ctrl__b" type="button" data-next aria-label="Следующий трек"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <span class="dock__prog" aria-hidden="true"></span>
+  </div>
+
+  <dialog class="dlg" id="tickets" aria-labelledby="t-h">
+    <div class="dlg__in">
+      <button class="dlg__x" type="button" data-close aria-label="Закрыть">×</button>
+      <h2 id="t-h">Билеты</h2>
+      <p class="dlg__show" data-t-show></p>
+      <div class="dlg__form">
+        <fieldset class="tiers" data-t-tiers><legend class="sr">Тип билета</legend></fieldset>
+        <div class="dlg__row">
+          <div class="qty" data-t-step><button type="button" data-d="-1" aria-label="Меньше">−</button><output data-t-qty>1</output><button type="button" data-d="1" aria-label="Больше">+</button></div>
+          <p class="dlg__sum">Итого <b data-t-sum></b></p>
+        </div>
+        <button class="btn btn--wide" type="button" data-t-pay>Перейти к оплате</button>
+      </div>
+      <div class="dlg__done"><p class="dlg__big">Это демо</p><p>На настоящем сайте здесь откроется билетный оператор. Деньги не списываются.</p><button class="btn btn--ghost btn--wide" type="button" data-close>Понятно</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="dlg" id="remind" aria-labelledby="r-h">
+    <div class="dlg__in">
+      <button class="dlg__x" type="button" data-close aria-label="Закрыть">×</button>
+      <h2 id="r-h" data-r-title>Напомнить о концерте</h2>
+      <p class="dlg__show" data-r-show></p>
+      <div class="dlg__form">
+        <p data-r-lead></p>
+        <fieldset class="chips"><legend>Когда напомнить</legend>
+          <label><input type="radio" name="when" value="за неделю до концерта"><span>За неделю</span></label>
+          <label><input type="radio" name="when" value="за день до концерта" checked><span>За день</span></label>
+          <label><input type="radio" name="when" value="в день концерта утром"><span>В день концерта</span></label>
+        </fieldset>
+        <button class="btn btn--wide btn--tg" type="button" data-r-go>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L20 4l-3 16-5-4-3 3v-5l9-8-11 6z" fill="currentColor"/></svg>
+          Подписаться в Telegram
+        </button>
+      </div>
+      <div class="dlg__done"><p class="dlg__big">Почти готово</p><p>Это демо, поэтому Telegram не откроется. На настоящем сайте бот тура напишет вам <b data-r-when></b>.</p><button class="btn btn--ghost btn--wide" type="button" data-close>Хорошо</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="dlg dlg--product" id="product" aria-labelledby="p-h">
+    <div class="dlg__in">
+      <button class="dlg__x" type="button" data-close aria-label="Закрыть">×</button>
+      <div class="pd__art" data-p-art></div>
+      <div class="pd__body">
+        <h2 id="p-h" data-p-name></h2>
+        <p class="pd__price" data-p-price></p>
+        <p data-p-desc></p>
+        <fieldset class="sizes" data-p-sizes><legend class="sr">Размер</legend></fieldset>
+        <p class="pd__stock" data-p-stock></p>
+        <button class="btn btn--wide" type="button" data-p-add>В корзину</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dlg dlg--cart" id="cart" aria-labelledby="c-h">
+    <div class="dlg__in">
+      <button class="dlg__x" type="button" data-close aria-label="Закрыть">×</button>
+      <h2 id="c-h">Корзина</h2>
+      <div class="dlg__form">
+        <ul class="cart" data-cart-items></ul>
+        <div class="cart__foot">
+          <p class="ship" data-ship></p><div class="ship__bar" aria-hidden="true"></div>
+          <p class="dlg__sum">Итого <b data-cart-sum>0 ₽</b></p>
+          <button class="btn btn--wide" type="button" data-cart-go>Оформить заказ</button>
+        </div>
+      </div>
+      <div class="dlg__done"><p class="dlg__big">Это демо</p><p>Заказ не оформляется и деньги не списываются. Корзина сохранится в этом браузере.</p><button class="btn btn--ghost btn--wide" type="button" data-close>Вернуться</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ЛИЛИ ПИКС: тур «Загрузка 99%» 2026–2027</title>
+  <meta name="description" content="ЛИЛИ ПИКС, тур «Загрузка 99%»: 15 концертов от Калининграда до Хабаровска. Даты, карта тура, ближайший к вам концерт, альбом и мерч.">
+  <meta name="theme-color" content="#FFF4EC">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Tiny5&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#dates">К датам тура</a>
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Лили Пикс, наверх"><img src="img/logo.svg" alt="" width="32" height="32"><span>ЛИЛИ ПИКС</span></a>
+    <nav aria-label="Разделы">
+      <a href="#dates">Даты</a><a href="#map">Карта</a><a href="#music">Альбом</a><a href="#merch">Мерч</a>
+    </nav>
+    <button class="nav__cart" type="button" data-cart-open aria-label="Корзина">
+      <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 4h3l2 11h11l2-8H7" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8" y="18" width="3" height="3" fill="currentColor"/><rect x="16" y="18" width="3" height="3" fill="currentColor"/></svg>
+      <span class="nav__count" data-cart-count hidden>0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <p class="hero__kicker">lili_pix.exe · ТУР 2026—2027 · 15 ГОРОДОВ</p>
+        <h1 class="logo"><span class="rip" data-text="ЛИЛИ">ЛИЛИ</span> <span class="rip rip--2" data-text="ПИКС">ПИКС</span></h1>
+        <p class="hero__tour">тур «Загрузка 99%»</p>
+        <div class="cd win">
+          <p class="win__bar"><span data-cd-label>Ближайший концерт</span><i aria-hidden="true"></i></p>
+          <div class="cd__grid">
+            <span><b data-cd-d>00</b><small>дн</small></span>
+            <span><b data-cd-h>00</b><small>ч</small></span>
+            <span><b data-cd-m>00</b><small>мин</small></span>
+            <span><b data-cd-s>00</b><small>сек</small></span>
+          </div>
+        </div>
+        <div class="hero__acts">
+          <a class="btn" href="#dates">Билеты</a>
+          <button class="btn btn--ghost" type="button" data-remind>Напомнить о концерте</button>
+        </div>
+      </div>
+      <div class="hero__art">
+        <div class="win win--cover">
+          <p class="win__bar"><span>zagruzka_99.png</span><i aria-hidden="true"></i></p>
+          <canvas class="hero__cover" data-cover aria-label="Обложка тура: пиксельное сердце и полоса загрузки на 99%" role="img"></canvas>
+        </div>
+        <span class="sticker sticker--new" data-sticker style="--r:-9deg; --d:.5s; top:-4%; left:-6%">новая дата!<small>Тюмень</small></span>
+        <span class="sticker sticker--sold" data-sticker style="--r:7deg; --d:.75s; top:30%; right:-7%">SOLD OUT<small>Челябинск</small></span>
+        <span class="sticker sticker--round" data-sticker style="--r:-14deg; --d:1s; bottom:-7%; left:-9%">15<small>городов</small></span>
+        <span class="sticker sticker--star" data-sticker style="--r:12deg; --d:1.2s; bottom:-5%; right:8%" aria-hidden="true">★</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>★ ЗАГРУЗКА 99% ★ КАЛИНИНГРАД → ХАБАРОВСК ★ НОВАЯ ДАТА: ТЮМЕНЬ ★ АЛЬБОМ УЖЕ ВЕЗДЕ ★ НЕ ВЫКЛЮЧАЙТЕ КОМПЬЮТЕР&nbsp;</span>
+        <span>★ ЗАГРУЗКА 99% ★ КАЛИНИНГРАД → ХАБАРОВСК ★ НОВАЯ ДАТА: ТЮМЕНЬ ★ АЛЬБОМ УЖЕ ВЕЗДЕ ★ НЕ ВЫКЛЮЧАЙТЕ КОМПЬЮТЕР&nbsp;</span>
+      </div>
+    </div>
+
+    <section class="near" aria-labelledby="near-h">
+      <div class="wrap">
+        <div class="win near__win">
+          <p class="win__bar"><span id="near-h">Ближайший к вам.exe</span><i aria-hidden="true"></i></p>
+          <div class="near__in">
+            <div class="near__ctrl">
+              <label class="select"><span class="sr">Ваш город</span><select data-city></select></label>
+              <button class="btn btn--ghost" type="button" data-geo>
+                <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path d="M11 2h2v5h-2zM11 17h2v5h-2zM2 11h5v2H2zM17 11h5v2h-5z" fill="currentColor"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/></svg>
+                Определить
+              </button>
+            </div>
+            <p class="near__out" data-near-out aria-live="polite">Выберите город или разрешите геолокацию: ближайшая дата поднимется наверх списка.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="dates" aria-labelledby="dates-h">
+      <div class="wrap">
+        <div class="sec__head rv"><h2 id="dates-h"><span class="rip" data-text="Даты">Даты</span></h2><p class="sec__sub">Прошедшие концерты зачёркнуты и уходят вниз. Время местное.</p></div>
+        <ol class="dates" data-dates></ol>
+      </div>
+    </section>
+
+    <section class="sec sec--map" id="map" aria-labelledby="map-h">
+      <div class="wrap">
+        <div class="sec__head rv"><h2 id="map-h"><span class="rip" data-text="Маршрут">Маршрут</span></h2><p class="sec__sub">Нажмите на город: дата, площадка и билеты.</p></div>
+        <div class="map">
+          <div class="map__svg" data-map></div>
+          <div class="map-card win" data-map-card aria-live="polite"><p class="map-card__hint">Города загораются по порядку тура. Нажмите на любой, чтобы увидеть дату и площадку.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="music" aria-labelledby="music-h">
+      <div class="wrap">
+        <div class="sec__head rv"><h2 id="music-h"><span class="rip" data-text="Альбом">Альбом</span></h2><p class="sec__sub">«Загрузка 99%». Демо-треки синтезируются прямо в браузере.</p></div>
+        <div class="win player rv">
+          <p class="win__bar"><span>lili_player.exe</span><i aria-hidden="true"></i></p>
+          <div class="player__in">
+            <div class="player__screen">
+              <canvas class="player__viz" data-viz aria-hidden="true"></canvas>
+              <p class="player__np"><span data-pos>0:00</span> ▶ <b data-np></b></p>
+            </div>
+            <div class="player__side">
+              <ol class="tracks" data-tracks></ol>
+              <div class="ctrl">
+                <button class="ctrl__b" type="button" data-prev aria-label="Предыдущий трек"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path d="M5 5h3v14H5zM19 5v14l-9-7z" fill="currentColor"/></svg></button>
+                <button class="ctrl__b ctrl__play" type="button" data-play aria-label="Слушать"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path class="i-play" d="M7 4l13 8-13 8z" fill="currentColor"/><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg></button>
+                <button class="ctrl__b" type="button" data-next aria-label="Следующий трек"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path d="M16 5h3v14h-3zM5 5v14l9-7z" fill="currentColor"/></svg></button>
+                <input class="ctrl__seek" type="range" min="0" max="1000" value="0" data-seek aria-label="Позиция в треке">
+                <span class="ctrl__t" data-dur>0:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="merch" aria-labelledby="merch-h">
+      <div class="wrap">
+        <div class="sec__head rv"><h2 id="merch-h"><span class="rip" data-text="Мерч">Мерч</span></h2><p class="sec__sub">Доставка по России, бесплатно от 5 000 ₽. Или заберите на концерте.</p></div>
+        <ul class="merch" data-merch></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p class="foot__logo"><span class="rip" data-text="ЛИЛИ ПИКС">ЛИЛИ ПИКС</span></p>
+      <p>Демо-сайт для портфолио. Артист, тур, площадки и треки вымышлены, совпадения случайны. Билеты и мерч не продаются.</p>
+    </div>
+  </footer>
+
+  <div class="dock" aria-label="Плеер">
+    <button class="ctrl__b ctrl__play" type="button" data-play aria-label="Слушать"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path class="i-play" d="M7 4l13 8-13 8z" fill="currentColor"/><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg></button>
+    <p class="dock__t"><b data-np></b><span>ЛИЛИ ПИКС</span></p>
+    <canvas class="dock__viz" data-viz data-mini aria-hidden="true"></canvas>
+    <button class="ctrl__b" type="button" data-next aria-label="Следующий трек"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path d="M16 5h3v14h-3zM5 5v14l9-7z" fill="currentColor"/></svg></button>
+    <span class="dock__prog" aria-hidden="true"></span>
+  </div>
+
+  <dialog class="dlg win" id="tickets" aria-labelledby="t-h">
+    <p class="win__bar"><span>tickets.exe</span><button class="win__x" type="button" data-close aria-label="Закрыть">×</button></p>
+    <div class="dlg__in">
+      <h2 id="t-h">Билеты</h2>
+      <p class="dlg__show" data-t-show></p>
+      <div class="dlg__form">
+        <fieldset class="tiers" data-t-tiers><legend class="sr">Тип билета</legend></fieldset>
+        <div class="dlg__row">
+          <div class="qty" data-t-step><button type="button" data-d="-1" aria-label="Меньше">−</button><output data-t-qty>1</output><button type="button" data-d="1" aria-label="Больше">+</button></div>
+          <p class="dlg__sum">Итого <b data-t-sum></b></p>
+        </div>
+        <button class="btn btn--wide" type="button" data-t-pay>Перейти к оплате</button>
+      </div>
+      <div class="dlg__done"><p class="dlg__big">Это демо ♥</p><p>На настоящем сайте здесь откроется билетный оператор. Деньги не списываются.</p><button class="btn btn--ghost btn--wide" type="button" data-close>Понятно</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="dlg win" id="remind" aria-labelledby="r-h">
+    <p class="win__bar"><span>remind_me.exe</span><button class="win__x" type="button" data-close aria-label="Закрыть">×</button></p>
+    <div class="dlg__in">
+      <h2 id="r-h" data-r-title>Напомнить о концерте</h2>
+      <p class="dlg__show" data-r-show></p>
+      <div class="dlg__form">
+        <p data-r-lead></p>
+        <fieldset class="chips"><legend>Когда напомнить</legend>
+          <label><input type="radio" name="when" value="за неделю до концерта"><span>За неделю</span></label>
+          <label><input type="radio" name="when" value="за день до концерта" checked><span>За день</span></label>
+          <label><input type="radio" name="when" value="в день концерта утром"><span>В день концерта</span></label>
+        </fieldset>
+        <button class="btn btn--wide" type="button" data-r-go>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L20 4l-3 16-5-4-3 3v-5l9-8-11 6z" fill="currentColor"/></svg>
+          Подписаться в Telegram
+        </button>
+      </div>
+      <div class="dlg__done"><p class="dlg__big">Почти готово!</p><p>Это демо, поэтому Telegram не откроется. На настоящем сайте бот тура напишет вам <b data-r-when></b>.</p><button class="btn btn--ghost btn--wide" type="button" data-close>Хорошо</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="dlg dlg--product win" id="product" aria-labelledby="p-h">
+    <p class="win__bar"><span>merch.exe</span><button class="win__x" type="button" data-close aria-label="Закрыть">×</button></p>
+    <div class="dlg__in">
+      <div class="pd__art" data-p-art></div>
+      <div class="pd__body">
+        <h2 id="p-h" data-p-name></h2>
+        <p class="pd__price" data-p-price></p>
+        <p data-p-desc></p>
+        <fieldset class="sizes" data-p-sizes><legend class="sr">Размер</legend></fieldset>
+        <p class="pd__stock" data-p-stock></p>
+        <button class="btn btn--wide" type="button" data-p-add>В корзину</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dlg dlg--cart win" id="cart" aria-labelledby="c-h">
+    <p class="win__bar"><span id="c-h">Корзина</span><button class="win__x" type="button" data-close aria-label="Закрыть">×</button></p>
+    <div class="dlg__in">
+      <div class="dlg__form">
+        <ul class="cart" data-cart-items></ul>
+        <div class="cart__foot">
+          <p class="ship" data-ship></p><div class="ship__bar" aria-hidden="true"></div>
+          <p class="dlg__sum">Итого <b data-cart-sum>0 ₽</b></p>
+          <button class="btn btn--wide" type="button" data-cart-go>Оформить заказ</button>
+        </div>
+      </div>
+      <div class="dlg__done"><p class="dlg__big">Это демо ♥</p><p>Заказ не оформляется и деньги не списываются. Корзина сохранится в этом браузере.</p><button class="btn btn--ghost btn--wide" type="button" data-close>Вернуться</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
