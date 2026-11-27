@@ -694,7 +694,8 @@ footer .wrap{display:grid;gap:28px;align-items:center}
   stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",function(){if(down){down=null;stage.classList.remove("drag");settle()}});
   stage.addEventListener("dragstart",function(e){e.preventDefault()});
   stage.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openCard(list[cur])}});
-  document.addEventListener("keydown",function(e){if(e.altKey||e.ctrlKey||e.metaKey||dlg.open||!vis)return;
+  document.addEventListener("keydown",function(e){var r=stage.getBoundingClientRect();   // лента хоть частично на экране
+    if(e.altKey||e.ctrlKey||e.metaKey||dlg.open||r.bottom<0||r.top>innerHeight)return;
     var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
     if(e.key==="ArrowRight"){e.preventDefault();step(1)}else if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
   /* упрощённая лента: обычная прокрутка, текущая — та, что в центре */
