@@ -102,7 +102,7 @@ function addSauce(id, fromEl, animate) {
   s.setAttribute("preserveAspectRatio", "none");
   s.classList.add("drizzle");
   s.dataset.k = `sauce:${id}`;
-  s.innerHTML = `<path d="${d}" pathLength="1" stroke="#111" stroke-width="3.4"/><path d="${d}" pathLength="1" stroke="${item("sauce", id).color}" stroke-width="1.9"/>`;
+  s.innerHTML = `<path d="${d}" pathLength="1" stroke="#111" stroke-width="3.4"/><path d="${d}" pathLength="1" stroke="${item("sauce", id).color}" stroke-width="1.9"/><path d="${d}" pathLength="1" stroke="#fff" stroke-width=".55" opacity=".6" transform="translate(-.3 -.6)"/>`;
   fill.append(s);
   if (!animate || reduced) return s.classList.add("on");
   const drop = document.createElement("span");
@@ -152,16 +152,12 @@ opts.addEventListener("change", (e) => {
 
 // ---------- wrap ----------
 const actionsBuild = $("[data-actions-build]"), actionsDone = $("[data-actions-done]");
-function fillColors() {
-  const c = [item("meat", build.meat).color, ...build.veg.map((id) => item("veg", id).color), ...build.cheese.map((id) => item("cheese", id).color)];
-  return c.length > 2 ? c : [...c, "#dff1b5", "#ff4d2e"];
-}
 async function wrap() {
   opts.inert = true;
   const top = board.getBoundingClientRect().top;
   if (top < 70 || top > innerHeight * 0.4) { board.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }); await new Promise((r) => setTimeout(r, reduced ? 0 : 450)); }
   actionsBuild.hidden = true;
-  rolledEl.innerHTML = rolledSVG({ lavash: item("lavash", build.lavash).color, fills: fillColors(), sauces: build.sauce.map((id) => item("sauce", id).color), uid: "b" });
+  rolledEl.innerHTML = rolledSVG({ lavash: item("lavash", build.lavash).color, meat: build.meat, veg: build.veg, cheese: build.cheese, sauces: build.sauce.map((id) => item("sauce", id).color), uid: "b" });
   if (!reduced) {
     // A roll grows at the bottom edge and travels up, eating the flat lavash (carpet-style).
     const L = lavash.getBoundingClientRect(), B = board.getBoundingClientRect();
@@ -224,7 +220,7 @@ priceEl.textContent = rub(buildPrice(build));
 
 // ================= MENU =================
 const MENU = [
-  { id: "classic", name: "Классика без кринжа", price: 269, desc: "Курица, огурец, помидор, капуста, чесночный. Как в первый раз, только лучше.", bg: "#ffd23f", hit: 1 },
+  { id: "classic", name: "Классика как надо", price: 269, desc: "Курица, огурец, помидор, капуста, чесночный. Как в первый раз, только лучше.", bg: "#ffd23f", hit: 1 },
   { id: "cheese", name: "Сырный краш", price: 339, desc: "Сырный лаваш, курица, моцарелла, чеддер, сырный соус. Сыра столько, что он сам себя стесняется.", bg: "#ff8ad8", hit: 2 },
   { id: "spicy", name: "Острый вайб", price: 349, desc: "Говядина, халапеньо, красный лук, острый соус. Мы не плачем, это лук.", bg: "#ff4d2e", hit: 3 },
   { id: "falafel", name: "Фалафель-флекс", price: 279, desc: "Фалафель, помидор, огурец, капуста, соус на йогурте. Без мяса и без драмы.", bg: "#49d17d" },

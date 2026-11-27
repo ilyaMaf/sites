@@ -119,7 +119,8 @@ button{font:inherit;color:inherit}
 .item{position:absolute;left:50%;top:0;width:var(--W);margin-left:calc(var(--W) / -2);
   transform:perspective(var(--persp,1600px)) translateX(calc(var(--x) * var(--sp))) translateZ(calc(var(--ad) * var(--dep))) rotateY(calc(var(--dc) * var(--rot))) rotateZ(calc(var(--dc) * var(--tz, 0deg)))
             scale(calc(1 - min(var(--ad),2) * var(--shrink)));
-  opacity:calc(1.15 - max(0, var(--ad) - 1.4))}
+  opacity:calc(1.15 - max(0, var(--ad) - 1.4));
+  transition:transform .56s cubic-bezier(.22,.8,.2,1),opacity .56s cubic-bezier(.22,.8,.2,1)}   /* те же 560 мс и кривая — в JS (DUR, BZ) */
 .item.far{visibility:hidden}
 .hang{display:block;width:76px;height:44px;margin:4px auto -2px;color:color-mix(in srgb,var(--ink) 45%,transparent)}
 .card{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:var(--line);box-shadow:var(--sh);
@@ -176,7 +177,7 @@ button{font:inherit;color:inherit}
 [data-mode=wow] .podium{height:34px;background:radial-gradient(closest-side,rgba(160,130,255,.45),transparent)}
 /* прожектор едет за выбранной работой (--sx задаёт JS), без анимаций и вспышек */
 .spot{display:none;position:absolute;left:50%;top:-20px;bottom:0;width:calc(var(--W) * 1.3);margin-left:calc(var(--W) * -.65);
-  pointer-events:none;z-index:0;transform:translateX(var(--sx,0px));
+  pointer-events:none;z-index:0;transform:translateX(var(--sx,0px));transition:transform .56s cubic-bezier(.22,.8,.2,1);
   background:radial-gradient(ellipse 30% 70% at 50% 0%,rgba(205,190,255,.28),transparent 72%),
              radial-gradient(ellipse 40% 10% at 50% 84%,rgba(150,120,255,.26),transparent 76%)}
 [data-mode=wow] .spot{display:block}
@@ -598,7 +599,7 @@ footer .wrap{display:grid;gap:28px;align-items:center}
     {id:"sloy",title:"Слой",niche:"Детейлинг",tags:["int","biz"],v:"sloy/preview.mp4?v=1#t=0.5",p:"shots/sloy-poster.jpg?v=1",
      can:"Услуги выбираются точками прямо на машине",meme:"тюнинг как в гонках, только по-настоящему",st:"как в игре",
      desc:"Виртуальный бокс: услуги выбираются точками прямо на машине, свет в боксе включается кнопкой. Пакеты на стенде, лента «до и после» со слайдером, расчёт и заявка."},
-    {id:"divno",title:"Дивно",niche:"Мягкая мебель",tags:["3d","int"],v:"divno/preview.mp4?v=1#t=1.6",p:"shots/divno-poster.jpg?v=1",
+    {id:"divno",title:"Дивно",niche:"Мягкая мебель",tags:["3d","int"],v:"divno/preview.mp4?v=2#t=1.6",p:"shots/divno-poster.jpg?v=2",
      can:"3D-диван: модель, ткань, цвет и ножки",meme:"диван собирается сам, без шестигранника",st:"3D",
      desc:"На первом экране 3D-модель: кресло или диван крутится мышью и пальцем. Модель, ткань, цвет и ножки меняются прямо на ней, цена «от» пересчитывается. Заявка уходит с выбранной конфигурацией, а без WebGL показываются кадры той же модели."},
     {id:"tezis",title:"Тезис",niche:"Юридическое бюро",tags:["biz"],v:"tezis/preview.mp4?v=1#t=1.2",p:"shots/tezis-poster.jpg?v=1",
@@ -607,7 +608,7 @@ footer .wrap{display:grid;gap:28px;align-items:center}
     {id:"losk",title:"Лоск",niche:"Клининг",tags:["int","biz"],v:"losk/preview.mp4?v=2#t=0.8",p:"shots/losk-poster.jpg?v=1",
      can:"Грязь стирается пальцем, калькулятор цены",meme:"трёшь экран — в квартире чисто. магия",st:"чисто по фану",
      desc:"Интерактивный первый экран: грязь стирается мышью или пальцем, под ней чистая комната. Дальше калькулятор цены, слайдер «до и после» и заявка."},
-    {id:"lunitsa",title:"Луница",niche:"Ювелирная мастерская",tags:["3d","int"],v:"lunitsa/preview.mp4?v=1#t=1.8",p:"shots/lunitsa-poster.jpg?v=1",
+    {id:"lunitsa",title:"Луница",niche:"Ювелирная мастерская",tags:["3d","int"],v:"lunitsa/preview.mp4?v=2#t=1.8",p:"shots/lunitsa-poster.jpg?v=2",
      can:"3D-кольцо: металл, камень, огранка, гравировка",meme:"кольцо мечты собирается быстрее, чем решаешься",st:"блеск",
      desc:"Тёмный премиальный сайт. 3D-кольцо с бликами металла и гранями камня: металл, камень, форма огранки и гравировка, которую видно на внутренней стороне. Три способа узнать размер, этапы работы, лента коллекций и заявка."},
     {id:"tihaya-lapa",title:"Тихая лапа",niche:"Ветклиника",tags:["biz"],v:"tihaya-lapa/preview.mp4?v=1#t=1.2",p:"shots/tihaya-lapa-poster.jpg?v=1",
@@ -616,8 +617,8 @@ footer .wrap{display:grid;gap:28px;align-items:center}
     {id:"void",title:"VOID",niche:"Магазин одежды",tags:["int","biz"],v:"void/preview.mp4?v=1#t=2.5",p:"shots/void-poster.jpg?v=1",
      can:"Виртуальный магазин: свет, постаменты и корзина",meme:"шопинг как в игре, только без доната",st:"шопинг 100/10",
      desc:"Вещи стоят на бетонных постаментах под прожекторами. При смене категории свет гаснет и загорается новая сцена. Лента вешалок листается колесом и свайпом, в карточке цвет, размер и количество, корзина считает сумму."},
-    {id:"zaverni",title:"Заверни",niche:"Шаурмичная",tags:["rofl","int"],v:"zaverni/preview.mp4?v=1#t=1.4",p:"shots/zaverni-poster.jpg?v=1",
-     can:"Конструктор: ингредиенты прыгают в лаваш",meme:"собери шаурму мечты и дай ей мемное имя",st:"без кринжа",
+    {id:"zaverni",title:"Заверни",niche:"Шаурмичная",tags:["rofl","int"],v:"zaverni/preview.mp4?v=2#t=1.4",p:"shots/zaverni-poster.jpg?v=2",
+     can:"Конструктор: ингредиенты прыгают в лаваш",meme:"собери шаурму мечты и дай ей мемное имя",st:"сочно",
      desc:"Зумерский стиль. Ингредиенты по дуге прыгают в лаваш, он сворачивается рулетом и получает мемное имя, цена пересчитывается. Хиты недели, корзина, доставка или самовывоз со слотами, отзывы как скрины переписки."},
     {id:"kolyuchka",title:"Колючка",niche:"Тату-студия",tags:["rofl"],v:"kolyuchka/preview.mp4?v=1#t=1.2",p:"shots/kolyuchka-poster.jpg?v=1",
      can:"Сайт как Telegram-канал, работы — сторис",meme:"листаешь сторис, а там запись на тату",st:"колко",
@@ -659,33 +660,44 @@ footer .wrap{display:grid;gap:28px;align-items:center}
       '<svg class="hang" aria-hidden="true"><use href="#hanger"/></svg>'+
       '<span class="sticker" aria-hidden="true">'+esc(w.st)+'</span><div class="card"><img src="'+w.p+'" alt="" loading="eager" width="1280" height="720">'+'</div><span class="podium" aria-hidden="true"></span></div>'}).join("");
     $$(".tile",grid).forEach(function(t){t.hidden=list.indexOf(WORKS[+t.dataset.w])<0});
-    cancelAnimationFrame(raf);stopVideo();pos=cur=tgt=0;
+    stopVideo();pos=cur=tgt=0;
     if(lite)stage.scrollLeft=0;
-    render(true);queueVideo();                       // после смены фильтра видео у центральной работы стартует сразу
+    render(true,false);queueVideo();                      // после смены фильтра видео у центральной работы стартует сразу
   }
   function looped(){return !lite&&list.length>2}
   function rel(i){var d=i-pos,n=list.length;if(looped())d-=n*Math.round(d/n);return d}   // кратчайший путь по кругу
-  function render(capNow){
-    var items=track.children, n=items.length;
-    for(var i=0;i<n;i++){var d=rel(i), ad=Math.abs(d), dc=Math.max(-1,Math.min(1,d)), x=ad<=1?d:Math.sign(d)*(1+(ad-1)*.62), s=items[i].style;
+  /* Перелистывание — CSS-переход transform (560 мс, cubic-bezier(.22,.8,.2,1)). Порядок слоёв меняется по ходу перехода:
+     z-index считается по положению карточки на той же кривой, поэтому ближняя к центру всегда сверху и ничего не перекрывается. */
+  var DUR=560, BZ=[.22,.8,.2,1], zr=0, qv;
+  function bez(x){var t=x,u,k;                       // доля пути к моменту x (0..1) на кривой BZ
+    for(k=0;k<8;k++){u=1-t;var dx=3*u*u*BZ[0]+6*u*t*(BZ[2]-BZ[0])+3*t*t*(1-BZ[2]);if(dx<1e-6)break;
+      t=Math.max(0,Math.min(1,t-(3*u*u*t*BZ[0]+3*u*t*t*BZ[2]+t*t*t-x)/dx))}
+    u=1-t;return 3*u*u*t*BZ[1]+3*u*t*t*BZ[3]+t*t*t}
+  function shown(it,now){var a=it._a;return a?a.from+(a.to-a.from)*bez(Math.min(1,(now-a.t0)/DUR)):null}   // где карточка на экране сейчас
+  function layers(){var now=performance.now(),items=track.children,busy=false;
+    for(var i=0;i<items.length;i++){var it=items[i],z=1000-Math.round(Math.abs(shown(it,now))*100);
+      if(it._z!==z){it.style.zIndex=z;it._z=z}if(now-it._a.t0<DUR)busy=true}
+    cancelAnimationFrame(zr);if(busy)zr=requestAnimationFrame(layers)}
+  function render(capNow,animated){
+    var items=track.children, n=items.length, now=performance.now();
+    for(var i=0;i<n;i++){var it=items[i], d=rel(i), ad=Math.abs(d), dc=Math.max(-1,Math.min(1,d)), x=ad<=1?d:Math.sign(d)*(1+(ad-1)*.62), s=it.style,
+        from=shown(it,now), jump=!animated||from===null||Math.abs(d-from)>n/2;   // перескок через край круга — без анимации
+      s.transition=jump?"none":"";it._a={from:jump?d:from,to:d,t0:now};
       s.setProperty("--ad",ad.toFixed(3));s.setProperty("--dc",dc.toFixed(3));s.setProperty("--x",x.toFixed(3));
-      s.zIndex=1000-Math.round(ad*100);           // ближе к центру — выше, пересчёт на каждом кадре анимации
-      items[i].classList.toggle("far",ad>3.2);items[i].classList.toggle("on",i===cur);
+      it.classList.toggle("far",ad>3.2);it.classList.toggle("on",i===cur);
       if(i===cur&&!lite)stage.style.setProperty("--sx",(x*spacing()).toFixed(1)+"px")}   // прожектор «Вау» — над выбранной
+    layers();
     if(capNow)caption();
   }
+  function visualPos(){var it=track.children[cur];if(!it||!it._a)return pos;var d=rel(cur);return pos+d-shown(it,performance.now())}
   function caption(){
     var w=list[cur];if(!w)return;
     cap.classList.remove("cap-in");void cap.offsetWidth;cap.classList.add("cap-in");
     $(".niche",cap).textContent=w.niche;$("h3",cap).textContent=w.title;$("p",cap).textContent=mode()==="rofl"?w.meme:w.can;
     $(".count",cap).textContent=(cur+1)+" / "+list.length;
   }
-  var tgt=0,raf=0;
-  function ease(k){if(mode()==="rofl"){var c=1.70158;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)}return 1-Math.pow(1-k,3)}
-  function animate(to){cancelAnimationFrame(raf);var from=pos,t0=performance.now(),D=mode()==="wow"?900:mode()==="rofl"?650:700;
-    if(reduced.matches||Math.abs(to-from)<.001){pos=to;render(false);queueVideo();return}
-    (function f(now){var k=Math.min(1,(now-t0)/D);pos=from+(to-from)*ease(k);render(false);
-      if(k<1)raf=requestAnimationFrame(f);else{raf=0;pos=to;render(false);queueVideo()}})(t0)}
+  var tgt=0;
+  function animate(to){pos=to;render(false,!reduced.matches);clearTimeout(qv);qv=setTimeout(queueVideo,reduced.matches?0:DUR)}
   function settleTo(to){var n=list.length;if(!n)return;
     to=Math.round(to);if(!looped())to=Math.max(0,Math.min(n-1,to));tgt=to;
     var c=((to%n)+n)%n,changed=c!==cur;cur=c;if(changed){stopVideo();caption()}animate(to)}
@@ -702,7 +714,7 @@ footer .wrap{display:grid;gap:28px;align-items:center}
   /* мышь и палец: тянем ленту, отпустили — встала на ближайшую работу */
   var down=null;
   function spacing(){var it=track.children[0];return it?it.offsetWidth*(mode()==="wow"?.74:mode()==="rofl"?.7:.66):300}
-  stage.addEventListener("pointerdown",function(e){if(lite||e.button>0)return;cancelAnimationFrame(raf);down={x:e.clientX,y:e.clientY,p:pos,t:e.timeStamp,moved:false,id:e.pointerId}});
+  stage.addEventListener("pointerdown",function(e){if(lite||e.button>0)return;down={x:e.clientX,y:e.clientY,p:visualPos(),t:e.timeStamp,moved:false,id:e.pointerId}});
   stage.addEventListener("pointermove",function(e){if(!down||e.pointerId!==down.id)return;var dx=e.clientX-down.x;
     if(!down.moved){if(Math.abs(dx)<6)return;if(Math.abs(e.clientY-down.y)>Math.abs(dx)){down=null;return}
       down.moved=true;stage.classList.add("drag");try{stage.setPointerCapture(e.pointerId)}catch(_){}}
