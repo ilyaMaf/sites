@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Тихая лапа — ветклиника для кошек и собак</title>
+  <meta name="description" content="Ветеринарная клиника «Тихая лапа»: приём терапевта, вакцинация, стерилизация, анализы, УЗИ, груминг. Онлайн-запись к врачу, экстренная помощь круглосуточно.">
+  <meta name="theme-color" content="#f4f7f3">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/hero.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Тихая лапа, наверх"><img src="img/logo.svg" width="38" height="38" alt=""><span>Тихая лапа</span></a>
+    <nav class="nav__links" aria-label="Разделы">
+      <a href="#services">Услуги и цены</a>
+      <a href="#doctors">Врачи</a>
+      <a href="#memo">Памятка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="nav__phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
+    <a class="btn btn--primary btn--sm" href="#booking">Записаться</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__text">
+        <p class="hero__badge"><span class="pulse"></span>Экстренная помощь — круглосуточно</p>
+        <h1>Лечим спокойно&nbsp;— <span>для питомца и&nbsp;для вас</span></h1>
+        <p class="hero__lead">Ветклиника для кошек и собак на Липовой, 9. Приём не по конвейеру: 30 минут на питомца, отдельные залы ожидания для кошек и собак.</p>
+        <div class="hero__btns">
+          <a class="btn btn--primary" href="#booking">Записаться</a>
+          <button class="btn btn--alert" type="button" data-emergency>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            Экстренный вызов
+          </button>
+        </div>
+        <ul class="hero__facts">
+          <li><b>Кошки отдельно</b> свой вход и зал ожидания</li>
+          <li><b>Без спешки</b> приём 30 минут</li>
+          <li><b>Парковка</b> во дворе, 6 мест</li>
+        </ul>
+      </div>
+      <div class="hero__img">
+        <img src="img/hero.webp" width="1000" height="1100" alt="Кошка и собака спокойно сидят рядом" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="head reveal">
+        <p class="eyebrow">Услуги и цены</p>
+        <h2 id="services-title">Основное, с чем к нам приходят</h2>
+        <p class="lead">Цены «от» — за базовую услугу. Итог зависит от веса и состояния питомца, врач назовёт его до начала процедуры.</p>
+      </div>
+      <div class="services" data-services></div>
+    </section>
+
+    <section class="section section--tint" id="booking" aria-labelledby="booking-title">
+      <div class="head reveal">
+        <p class="eyebrow">Онлайн-запись</p>
+        <h2 id="booking-title">Запишитесь за пару минут</h2>
+        <p class="lead">Выберите услугу, врача, день и время. Администратор подтвердит запись звонком или в Telegram.</p>
+      </div>
+      <div class="book reveal" data-book>
+        <ol class="book__steps" data-steps>
+          <li data-s="1"><span>1</span>Услуга</li>
+          <li data-s="2"><span>2</span>Врач</li>
+          <li data-s="3"><span>3</span>День</li>
+          <li data-s="4"><span>4</span>Время</li>
+          <li data-s="5"><span>5</span>Данные</li>
+        </ol>
+        <div class="book__body">
+          <div class="book__main">
+            <div class="pane" data-pane="1">
+              <h3>Что нужно?</h3>
+              <div class="picks" data-pick-services></div>
+            </div>
+            <div class="pane" data-pane="2" hidden>
+              <h3>К кому записаться?</h3>
+              <div class="picks" data-pick-staff></div>
+            </div>
+            <div class="pane" data-pane="3" hidden>
+              <div class="cal__head">
+                <h3 data-month></h3>
+                <div class="cal__nav">
+                  <button type="button" class="icon-btn" data-month-step="-1" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                  <button type="button" class="icon-btn" data-month-step="1" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                </div>
+              </div>
+              <div class="cal__dow" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+              <div class="cal" data-cal></div>
+              <p class="pane__note"><i class="legend legend--free"></i>есть свободное время <i class="legend legend--off"></i>врач не принимает или всё занято</p>
+            </div>
+            <div class="pane" data-pane="4" hidden>
+              <h3 data-day-title>Время</h3>
+              <div class="slots" data-slots></div>
+            </div>
+            <form class="pane form" data-pane="5" data-form novalidate hidden>
+              <h3>Кого ждём?</h3>
+              <fieldset class="species">
+                <legend>Вид</legend>
+                <input type="radio" name="species" id="sp-cat" value="Кошка" checked><label for="sp-cat">Кошка</label>
+                <input type="radio" name="species" id="sp-dog" value="Собака"><label for="sp-dog">Собака</label>
+              </fieldset>
+              <label>Кличка<input name="pet" autocomplete="off" placeholder="Например, Буся"></label>
+              <label>Ваше имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
+              <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+              <label>Что беспокоит <small>по желанию</small><textarea name="note" rows="2" placeholder="Коротко — врач подготовится"></textarea></label>
+              <p class="form__err" data-err role="alert"></p>
+              <button class="btn btn--primary btn--wide" type="submit">Записаться</button>
+            </form>
+            <div class="pane done" data-pane="done" hidden tabindex="-1">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m15 24.5 6 6 12-13"/></svg>
+              <h3>Заявка отправлена</h3>
+              <p data-done-text></p>
+              <p class="done__demo">Это демо: запись никуда не ушла, и звонка не будет.</p>
+              <button class="btn btn--ghost btn--sm" type="button" data-restart>Записать ещё питомца</button>
+            </div>
+            <div class="book__nav" data-nav>
+              <button class="btn btn--ghost btn--sm" type="button" data-back>Назад</button>
+            </div>
+          </div>
+          <aside class="book__sum" aria-label="Ваша запись">
+            <p class="book__sum-title">Ваша запись</p>
+            <dl data-summary></dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="doctors" aria-labelledby="doctors-title">
+      <div class="head reveal">
+        <p class="eyebrow">Врачи</p>
+        <h2 id="doctors-title">Четыре врача, которых не нужно бояться</h2>
+      </div>
+      <div class="docs" data-doctors></div>
+    </section>
+
+    <section class="section section--tint" id="memo" aria-labelledby="memo-title">
+      <div class="head reveal">
+        <p class="eyebrow">Памятка</p>
+        <h2 id="memo-title">Что взять на приём</h2>
+        <p class="lead">Чтобы визит прошёл спокойно и без «ой, забыли».</p>
+      </div>
+      <ul class="memo">
+        <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="5" width="20" height="24" rx="3"/><path d="M11 11h10M11 16h10M11 21h6"/></svg><b>Ветпаспорт</b><span>или любые записи о прививках</span></li>
+        <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13a11 8 0 0 1 22 0v12H5z"/><path d="M5 18h22M12 13v-2a4 4 0 0 1 8 0v2"/></svg><b>Переноска или поводок</b><span>кошек — только в закрытой переноске</span></li>
+        <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 9h20v16H6z"/><path d="M6 13h20M10 9V6h12v3"/></svg><b>Пелёнка</b><span>положите в переноску — так спокойнее в дороге</span></li>
+        <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h10l5 5v19H9z"/><path d="M19 4v5h5M13 15h7M13 20h7"/></svg><b>Прошлые анализы</b><span>и выписки из других клиник, если есть</span></li>
+        <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="9" width="18" height="18" rx="4"/><path d="M12 9V5h8v4M12 18h8M16 14v8"/></svg><b>Названия лекарств и корма</b><span>можно сфотографировать упаковки</span></li>
+        <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 10v6l4 3"/></svg><b>Уточните подготовку</b><span>перед анализами и УЗИ — администратор подскажет, что нужно</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="contacts" aria-labelledby="contacts-title">
+      <div class="contacts">
+        <div class="reveal">
+          <p class="eyebrow">Контакты</p>
+          <h2 id="contacts-title">Как нас найти</h2>
+          <dl class="hours">
+            <div><dt>Адрес</dt><dd>ул. Липовая, 9. Вход для кошек — со двора, для собак — с улицы</dd></div>
+            <div><dt>Приём по записи</dt><dd>Ежедневно, 9:00–21:00</dd></div>
+            <div><dt>Экстренная помощь</dt><dd>Круглосуточно, без выходных</dd></div>
+            <div><dt>Телефон</dt><dd><a href="tel:+70000000000">+7 (000) 000-00-00</a></dd></div>
+          </dl>
+        </div>
+        <figure class="map reveal" aria-label="Схема проезда (заглушка карты)">
+          <svg viewBox="0 0 600 420" aria-hidden="true">
+            <rect width="600" height="420" fill="#e8efe7"/>
+            <path d="M0 140h600M0 300h600M180 0v420M420 0v420" stroke="#fff" stroke-width="26"/>
+            <path d="M0 60h600M300 0v420" stroke="#fff" stroke-width="12"/>
+            <rect x="200" y="160" width="80" height="120" rx="8" fill="#d5e3d3"/><rect x="320" y="160" width="80" height="120" rx="8" fill="#d5e3d3"/>
+            <rect x="440" y="160" width="140" height="60" rx="8" fill="#d5e3d3"/><rect x="20" y="160" width="140" height="120" rx="8" fill="#cfe0d6"/>
+            <rect x="200" y="320" width="200" height="80" rx="8" fill="#d5e3d3"/><rect x="440" y="320" width="140" height="80" rx="8" fill="#dbe7db"/>
+            <circle cx="60" cy="350" r="28" fill="#cfe2c6"/><circle cx="120" cy="370" r="20" fill="#cfe2c6"/>
+            <text x="470" y="128" text-anchor="middle" font-family="Onest, sans-serif" font-size="15" fill="#7c8c80">ул. Липовая</text>
+            <text x="430" y="44" font-family="Onest, sans-serif" font-size="13" fill="#9aa79c">Садовый пер.</text>
+          </svg>
+          <span class="map__pin" aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M20 50C10 36 3 28 3 19a17 17 0 0 1 34 0c0 9-7 17-17 31Z" fill="#2f6b57"/><circle cx="20" cy="19" r="7" fill="#fff"/></svg></span>
+          <figcaption>Тихая лапа · ул. Липовая, 9</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <a class="logo" href="#top"><img src="img/logo.svg" width="38" height="38" alt=""><span>Тихая лапа</span></a>
+      <p>ул. Липовая, 9<br>Приём 9:00–21:00, экстренно — круглосуточно</p>
+      <p><a href="tel:+70000000000">+7 (000) 000-00-00</a><br>Звонки и Telegram</p>
+    </div>
+    <p class="footer__note">Информация на сайте не заменяет осмотр врача. Демо-проект для портфолио. Компания вымышлена.</p>
+  </footer>
+
+  <dialog class="sos" data-sos aria-labelledby="sos-title">
+    <form method="dialog" class="sos__x-form"><button class="sos__x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form>
+    <p class="eyebrow eyebrow--alert">Экстренный вызов</p>
+    <h2 id="sos-title">Позвоните — мы подготовимся к вашему приезду</h2>
+    <p>Дежурный врач на месте круглосуточно. Пока вы едете, он подготовит кабинет и, если нужно, позовёт второго врача.</p>
+    <a class="btn btn--alert btn--wide" href="tel:+70000000000">Позвонить: +7 (000) 000-00-00</a>
+    <ul class="sos__list">
+      <li>Адрес: ул. Липовая, 9, вход с улицы, звонок справа от двери</li>
+      <li>Ночью ворота во двор открыты — можно подъехать к самому входу</li>
+      <li>Возьмите с собой ветпаспорт, если он под рукой</li>
+    </ul>
+  </dialog>
+</body>
+</html>

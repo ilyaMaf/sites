@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Дивно — диваны и кресла на заказ</title>
+  <meta name="description" content="Фабрика мягкой мебели «Дивно»: кресла и диваны на заказ. Соберите модель в 3D-конфигураторе, выберите ткань и ножки — цена считается сразу.">
+  <meta name="theme-color" content="#f1ece4">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/model-armchair.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Дивно, наверх">
+      <img src="img/logo.svg" width="32" height="32" alt="">
+      <span>дивно</span>
+    </a>
+    <nav class="nav__links" aria-label="Разделы">
+      <a href="#fabrics">Ткани</a>
+      <a href="#process">Как делаем</a>
+      <a href="#delivery">Сроки и доставка</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+    <a class="nav__phone" href="tel:+70000000000" aria-label="Позвонить: +7 (000) 000-00-00">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span>+7 (000) 000-00-00</span>
+    </a>
+  </header>
+
+  <main id="top">
+    <section class="config" id="config" aria-labelledby="config-title">
+      <div class="stage" data-stage>
+        <div class="stage__head">
+          <p class="eyebrow">Фабрика мягкой мебели · с 2014 года</p>
+          <h1 id="config-title">Соберите диван.<br>Сошьём за&nbsp;4&nbsp;недели</h1>
+        </div>
+        <img class="stage__poster" data-poster src="img/model-armchair.webp" width="1600" height="1200" alt="Кресло в выбранной ткани" fetchpriority="high">
+        <canvas class="stage__canvas" data-canvas aria-label="3D-модель: тяните, чтобы повернуть"></canvas>
+        <p class="stage__hint" data-hint>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14.6-4.5M20 12a8 8 0 0 1-14.6 4.5M18.6 3.5v4h-4M5.4 20.5v-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="only-fine">Тяните мышью, колесо — приблизить</span><span class="only-coarse">Ведите пальцем влево или вправо</span>
+        </p>
+      </div>
+
+      <form class="panel" data-config aria-label="Конфигуратор">
+        <fieldset class="opt">
+          <legend>Модель</legend>
+          <div class="chips" data-scroller>
+            <input type="radio" name="model" id="m-armchair" value="armchair" checked><label class="chip" for="m-armchair">Кресло <small>86 см</small></label>
+            <input type="radio" name="model" id="m-sofa2" value="sofa2"><label class="chip" for="m-sofa2">Двухместный <small>162 см</small></label>
+            <input type="radio" name="model" id="m-sofa3" value="sofa3"><label class="chip" for="m-sofa3">Трёхместный <small>216 см</small></label>
+          </div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Ткань</legend>
+          <div class="chips" data-scroller>
+            <input type="radio" name="fabric" id="f-velour" value="velour" checked><label class="chip" for="f-velour">Велюр</label>
+            <input type="radio" name="fabric" id="f-rogozhka" value="rogozhka"><label class="chip" for="f-rogozhka">Рогожка</label>
+            <input type="radio" name="fabric" id="f-eco" value="eco"><label class="chip" for="f-eco">Экокожа</label>
+          </div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Цвет <span class="opt__val" data-color-name>Терракота</span></legend>
+          <div class="chips chips--swatch" data-scroller data-colors></div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Ножки</legend>
+          <div class="chips" data-scroller>
+            <input type="radio" name="legs" id="l-wood" value="wood"><label class="chip" for="l-wood"><i class="dot dot--wood"></i>Дуб</label>
+            <input type="radio" name="legs" id="l-metal" value="metal"><label class="chip" for="l-metal"><i class="dot dot--metal"></i>Металл</label>
+            <input type="radio" name="legs" id="l-brass" value="brass" checked><label class="chip" for="l-brass"><i class="dot dot--brass"></i>Латунь</label>
+          </div>
+        </fieldset>
+        <ul class="incl">
+          <li>Съёмные чехлы подушек на скрытой молнии</li>
+          <li>Независимый пружинный блок в сиденье</li>
+          <li>Замер и образцы тканей — бесплатно по Твери</li>
+        </ul>
+        <div class="total">
+          <div>
+            <p class="total__label">Цена</p>
+            <p class="total__sum">от <span data-price>48 400 ₽</span></p>
+            <p class="total__meta" data-meta>Изготовление 18–25 раб. дней</p>
+            <p class="sr-only" aria-live="polite" data-price-live></p>
+          </div>
+          <button class="btn btn--accent" type="button" data-order>Заказать</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section" id="fabrics" aria-labelledby="fabrics-title">
+      <div class="section__head reveal">
+        <p class="eyebrow">Ткани</p>
+        <h2 id="fabrics-title">Три ткани, которые мы знаем на&nbsp;ощупь</h2>
+        <p class="lead">Работаем с тремя фабриками-поставщиками и не берём ткань, которая не прошла 40&nbsp;000 циклов на истирание. Образцы можно взять домой на&nbsp;два дня.</p>
+      </div>
+      <div class="fabrics">
+        <article class="fabric reveal">
+          <img src="img/fabric-velour.webp" width="1200" height="900" alt="Образец велюра крупным планом" loading="lazy" decoding="async">
+          <div class="fabric__body">
+            <h3>Велюр</h3>
+            <p>Короткий плотный ворс, на свету переливается. Тёплый и мягкий, самая «домашняя» ткань.</p>
+            <dl>
+              <div><dt>Состав</dt><dd>100% полиэстер</dd></div>
+              <div><dt>Истирание</dt><dd>50&nbsp;000 циклов</dd></div>
+              <div><dt>Уход</dt><dd>Пылесос с мягкой насадкой, сухая чистка</dd></div>
+              <div><dt>Не любит</dt><dd>Кошачьи когти</dd></div>
+            </dl>
+            <button class="btn btn--line" type="button" data-pick-fabric="velour">Выбрать велюр</button>
+          </div>
+        </article>
+        <article class="fabric reveal">
+          <img src="img/fabric-rogozhka.webp" width="1200" height="900" alt="Образец рогожки крупным планом" loading="lazy" decoding="async">
+          <div class="fabric__body">
+            <h3>Рогожка</h3>
+            <p>Крупное плетение, похоже на лён, но не мнётся. Берут семьи с детьми и для дачи.</p>
+            <dl>
+              <div><dt>Состав</dt><dd>70% полиэстер, 30% хлопок</dd></div>
+              <div><dt>Истирание</dt><dd>40&nbsp;000 циклов</dd></div>
+              <div><dt>Уход</dt><dd>Влажная губка; чехлы подушек — в химчистку</dd></div>
+              <div><dt>Не любит</dt><dd>Отбеливатели</dd></div>
+            </dl>
+            <button class="btn btn--line" type="button" data-pick-fabric="rogozhka">Выбрать рогожку</button>
+          </div>
+        </article>
+        <article class="fabric reveal">
+          <img src="img/fabric-eco.webp" width="1200" height="900" alt="Образец экокожи крупным планом" loading="lazy" decoding="async">
+          <div class="fabric__body">
+            <h3>Экокожа</h3>
+            <p>Полиуретан на хлопковой основе. Протирается салфеткой — для кухни, прихожей и кабинета.</p>
+            <dl>
+              <div><dt>Состав</dt><dd>Полиуретан, основа — хлопок</dd></div>
+              <div><dt>Истирание</dt><dd>100&nbsp;000 циклов</dd></div>
+              <div><dt>Уход</dt><dd>Влажная салфетка, без спирта</dd></div>
+              <div><dt>Минус</dt><dd>Зимой первые минуты прохладная</dd></div>
+            </dl>
+            <button class="btn btn--line" type="button" data-pick-fabric="eco">Выбрать экокожу</button>
+          </div>
+        </article>
+      </div>
+      <p class="note reveal">Привезём 12 образцов домой бесплатно по Твери. В другие города отправим почтой за 350&nbsp;₽ — стоимость вычтем из заказа.</p>
+    </section>
+
+    <section class="section section--dark" id="process" aria-labelledby="process-title">
+      <div class="section__head reveal">
+        <p class="eyebrow">Как делаем</p>
+        <h2 id="process-title">Пять этапов, один цех</h2>
+        <p class="lead">Каркас, пошив и обтяжку делаем сами, в цеху на Войлочной. Можно приехать и посмотреть, как собирают ваш диван.</p>
+      </div>
+      <ol class="steps" data-scroller>
+        <li class="step reveal">
+          <img src="img/step-1.webp" width="1200" height="900" alt="Технолог измеряет нишу под диван" loading="lazy" decoding="async">
+          <p class="step__n">01 · 1–2 дня</p>
+          <h3>Замер и эскиз</h3>
+          <p>Технолог приезжает с образцами, меряет нишу, дверные проёмы и лифт. Присылаем эскиз с размерами на согласование.</p>
+        </li>
+        <li class="step reveal">
+          <img src="img/step-2.webp" width="1200" height="900" alt="Каркас дивана из бруса и фанеры" loading="lazy" decoding="async">
+          <p class="step__n">02 · 4–6 дней</p>
+          <h3>Каркас</h3>
+          <p>Сухой сосновый брус и берёзовая фанера 18&nbsp;мм. Несущие узлы — на клею и саморезах, без скоб.</p>
+        </li>
+        <li class="step reveal">
+          <img src="img/step-3.webp" width="1200" height="900" alt="Пружинный блок и слои пены" loading="lazy" decoding="async">
+          <p class="step__n">03 · 3–4 дня</p>
+          <h3>Наполнение</h3>
+          <p>В сиденье — независимый пружинный блок, сверху пена плотностью 35&nbsp;кг/м³ и слой синтепуха. Спинка мягче сиденья.</p>
+        </li>
+        <li class="step reveal">
+          <img src="img/step-4.webp" width="1200" height="900" alt="Раскрой ткани по лекалам" loading="lazy" decoding="async">
+          <p class="step__n">04 · 5–8 дней</p>
+          <h3>Раскрой и пошив</h3>
+          <p>Кроим по лекалам, рисунок совмещаем на швах. Чехлы подушек — съёмные, на скрытой молнии.</p>
+        </li>
+        <li class="step reveal">
+          <img src="img/step-5.webp" width="1200" height="900" alt="Упакованный диван на складе" loading="lazy" decoding="async">
+          <p class="step__n">05 · 1–2 дня</p>
+          <h3>Проверка и упаковка</h3>
+          <p>Мастер садится на каждое место, проверяет швы и ножки. Углы — в картон, сверху стретч-плёнка.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="delivery" aria-labelledby="delivery-title">
+      <div class="split">
+        <div class="section__head reveal">
+          <p class="eyebrow">Сроки и доставка</p>
+          <h2 id="delivery-title">Срок пишем в договоре</h2>
+          <p class="lead">Отсчёт идёт со дня предоплаты 50%. Остаток — когда диван стоит у вас и вы на нём посидели.</p>
+        </div>
+        <dl class="rows reveal">
+          <div><dt>Кресло</dt><dd>18–25 рабочих дней</dd></div>
+          <div><dt>Диваны</dt><dd>21–30 рабочих дней</dd></div>
+          <div><dt>Тверь</dt><dd>Бесплатно до подъезда. Подъём с лифтом — бесплатно, без лифта — 300&nbsp;₽ за этаж</dd></div>
+          <div><dt>Москва и область</dt><dd>Своей машиной по субботам, от&nbsp;3&nbsp;500&nbsp;₽</dd></div>
+          <div><dt>Другие города</dt><dd>Транспортной компанией в жёсткой обрешётке, от&nbsp;4&nbsp;900&nbsp;₽</dd></div>
+          <div><dt>Сборка</dt><dd>Ножки и подушки ставим на месте, около 15 минут</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="warranty" aria-labelledby="warranty-title">
+      <div class="section__head reveal">
+        <p class="eyebrow">Гарантия</p>
+        <h2 id="warranty-title">Что чиним бесплатно</h2>
+      </div>
+      <div class="warranty">
+        <div class="w-card reveal"><p class="w-card__big">5 лет</p><p>Каркас: трещины, скрип в узлах, просевшие царги.</p></div>
+        <div class="w-card reveal"><p class="w-card__big">18 мес.</p><p>Пружинный блок и наполнитель сиденья.</p></div>
+        <div class="w-card reveal"><p class="w-card__big">12 мес.</p><p>Швы обивки и молнии на чехлах.</p></div>
+        <div class="w-card w-card--plain reveal">
+          <p><b>Не гарантийный случай:</b> когти, ожоги, пятна от краски и маркеров, сушка на батарее.</p>
+          <p><b>Как обратиться:</b> пришлите фото и номер договора. По Твери мастер приезжает в течение 5 рабочих дней.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="section__head reveal">
+        <p class="eyebrow">Отзывы</p>
+        <h2 id="reviews-title">Что пишут после доставки</h2>
+      </div>
+      <div class="reviews">
+        <figure class="review reveal">
+          <span class="badge">Демо-отзыв</span>
+          <blockquote>Заказывали под нишу 214&nbsp;см — приехал ровно. Технолог отговорил от светлого велюра при двух котах, взяли рогожку. Через полгода как новый.</blockquote>
+          <figcaption><b>Марина, Тверь</b><span>Трёхместный · рогожка «Олива» · дуб</span></figcaption>
+        </figure>
+        <figure class="review reveal">
+          <span class="badge">Демо-отзыв</span>
+          <blockquote>Делали 23 рабочих дня, как и было в договоре. Привезли в субботу, ножки прикрутили при мне. Экокожа на кухне — протёр и забыл.</blockquote>
+          <figcaption><b>Алексей, Москва</b><span>Кресло · экокожа «Графит» · металл</span></figcaption>
+        </figure>
+        <figure class="review reveal">
+          <span class="badge">Демо-отзыв</span>
+          <blockquote>Вживую цвет чуть темнее, чем на экране, хорошо, что брала образцы домой. Подушки за месяц стали мягче — об этом предупредили заранее.</blockquote>
+          <figcaption><b>Ольга, Ржев</b><span>Двухместный · велюр «Терракота» · латунь</span></figcaption>
+        </figure>
+      </div>
+      <p class="note reveal">Отзывы вымышлены: это демо-проект.</p>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta__in reveal">
+        <h2 id="cta-title">Не уверены в размере?</h2>
+        <p>Технолог приедет с образцами и рулеткой. По Твери — бесплатно, по Москве — 1&nbsp;500&nbsp;₽, вычтем из заказа.</p>
+        <div class="cta__btns">
+          <button class="btn btn--accent" type="button" data-order>Оставить заявку</button>
+          <a class="btn btn--ghost" href="#config">Вернуться к конфигуратору</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="#top"><img src="img/logo.svg" width="32" height="32" alt=""><span>дивно</span></a>
+        <p class="footer__muted">Фабрика мягкой мебели</p>
+      </div>
+      <div>
+        <p>Тверь, ул. Войлочная, 14, цех 3</p>
+        <p class="footer__muted">Шоурум: пн–сб, 10:00–19:00</p>
+      </div>
+      <div>
+        <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+        <p class="footer__muted">Звонки и Telegram</p>
+      </div>
+    </div>
+    <p class="footer__demo">Демо-проект для портфолио. Компания вымышлена.</p>
+  </footer>
+
+  <dialog class="order" data-dialog aria-labelledby="order-title">
+    <form method="dialog" class="order__close-form"><button class="order__x" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+    <div class="order__step" data-step="form">
+      <h2 id="order-title">Ваш заказ</h2>
+      <dl class="summary" data-summary></dl>
+      <form class="fields" data-form novalidate>
+        <label>Имя<input name="name" autocomplete="name" required minlength="2" placeholder="Как к вам обращаться"></label>
+        <label>Телефон или Telegram<input name="contact" autocomplete="tel" required placeholder="+7 900 000-00-00 или @ник"></label>
+        <label>Город<input name="city" autocomplete="address-level2" required placeholder="Тверь"></label>
+        <p class="fields__err" data-err role="alert"></p>
+        <button class="btn btn--accent btn--wide" type="submit">Отправить заявку</button>
+        <p class="fields__fine">Перезвоним в рабочее время, уточним размеры и договоримся о замере. Предоплата — только после согласования эскиза.</p>
+      </form>
+    </div>
+    <div class="order__step order__done" data-step="done" hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 24.5 6 6 12-13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Заявка отправлена</h2>
+      <p>Это демо: данные никуда не ушли. В настоящем магазине технолог позвонил бы в течение рабочего дня.</p>
+      <button class="btn btn--line" type="button" data-close>Готово</button>
+    </div>
+  </dialog>
+</body>
+</html>

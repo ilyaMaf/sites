@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Луница — кольца на заказ</title>
+  <meta name="description" content="Ювелирная мастерская «Луница»: кольца на заказ из золота и серебра. Соберите кольцо в 3D: металл, камень, форма, гравировка внутри.">
+  <meta name="theme-color" content="#0d0c0b">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/ring-yellow.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Луница, наверх">
+      <img src="img/logo.svg" width="28" height="28" alt=""><span>Луница</span>
+    </a>
+    <nav class="nav__links" aria-label="Разделы">
+      <a href="#size">Размер</a>
+      <a href="#process">Как создаём</a>
+      <a href="#collections">Коллекции</a>
+      <a href="#order">Заявка</a>
+    </nav>
+    <a class="nav__cta" href="#order">Заявка</a>
+  </header>
+
+  <main id="top">
+    <section class="config" aria-labelledby="config-title">
+      <div class="stage" data-stage>
+        <div class="stage__head">
+          <p class="eyebrow">Ювелирная мастерская · с 2011 года</p>
+          <h1 id="config-title">Кольцо, которое<br><em>сделают для вас</em></h1>
+        </div>
+        <img class="stage__poster" data-poster src="img/ring-yellow.webp" width="1200" height="1200" alt="Кольцо в выбранном металле" fetchpriority="high">
+        <canvas class="stage__canvas" data-canvas aria-label="3D-модель кольца: тяните, чтобы повернуть"></canvas>
+        <p class="stage__engr" data-engr-preview hidden>Внутри: <i data-engr-text></i></p>
+        <p class="stage__hint" data-hint><span class="only-fine">Тяните мышью · колесо — ближе</span><span class="only-coarse">Ведите пальцем влево · вправо</span></p>
+      </div>
+
+      <form class="panel" data-config aria-label="Конфигуратор кольца" onsubmit="return false">
+        <fieldset class="opt">
+          <legend>Металл</legend>
+          <div class="chips" data-scroller>
+            <input type="radio" name="metal" id="m-yellow" value="yellow" checked><label class="chip" for="m-yellow"><i class="dot" style="--c:#f0c46e"></i>Жёлтое золото</label>
+            <input type="radio" name="metal" id="m-white" value="white"><label class="chip" for="m-white"><i class="dot" style="--c:#e9e7e2"></i>Белое золото</label>
+            <input type="radio" name="metal" id="m-rose" value="rose"><label class="chip" for="m-rose"><i class="dot" style="--c:#eaa487"></i>Розовое золото</label>
+            <input type="radio" name="metal" id="m-silver" value="silver"><label class="chip" for="m-silver"><i class="dot" style="--c:#c9cacd"></i>Серебро</label>
+          </div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Камень</legend>
+          <div class="chips" data-scroller>
+            <input type="radio" name="stone" id="s-none" value="none"><label class="chip" for="s-none">Без камня</label>
+            <input type="radio" name="stone" id="s-cz" value="cz" checked><label class="chip" for="s-cz"><i class="gem" style="--c:#f4f6fb"></i>Фианит</label>
+            <input type="radio" name="stone" id="s-sapphire" value="sapphire"><label class="chip" for="s-sapphire"><i class="gem" style="--c:#2a55d6"></i>Сапфир</label>
+            <input type="radio" name="stone" id="s-emerald" value="emerald"><label class="chip" for="s-emerald"><i class="gem" style="--c:#139a68"></i>Изумруд</label>
+          </div>
+        </fieldset>
+        <fieldset class="opt" data-shape-set>
+          <legend>Форма камня</legend>
+          <div class="chips" data-scroller>
+            <input type="radio" name="shape" id="f-round" value="round" checked><label class="chip chip--shape" for="f-round"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg>Круг</label>
+            <input type="radio" name="shape" id="f-oval" value="oval"><label class="chip chip--shape" for="f-oval"><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="10" rx="8.5" ry="6"/></svg>Овал</label>
+            <input type="radio" name="shape" id="f-princess" value="princess"><label class="chip chip--shape" for="f-princess"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12"/></svg>Квадрат</label>
+            <input type="radio" name="shape" id="f-pear" value="pear"><label class="chip chip--shape" for="f-pear"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10c0-3.5 3-6 7-6 3 0 7 4 8 6-1 2-5 6-8 6-4 0-7-2.5-7-6Z"/></svg>Капля</label>
+          </div>
+        </fieldset>
+        <div class="opt">
+          <label class="engr" for="engraving"><span class="opt__legend">Гравировка <small>до 20 знаков · 1&nbsp;200&nbsp;₽</small></span>
+            <input id="engraving" name="engraving" maxlength="20" autocomplete="off" placeholder="Например: «навсегда»" data-engraving>
+          </label>
+          <p class="engr__inline" data-engr-inline hidden>Внутри будет: <i data-engr-inline-text></i></p>
+          <button class="link-btn" type="button" data-inside>Показать внутреннюю сторону</button>
+        </div>
+        <div class="total">
+          <div>
+            <p class="total__label">Цена</p>
+            <p class="total__sum">от <span data-price></span></p>
+            <p class="total__meta">Изготовление 10–14 рабочих дней</p>
+            <p class="sr-only" aria-live="polite" data-price-live></p>
+          </div>
+          <a class="btn btn--gold" href="#order" data-to-order>Оставить заявку</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="section" id="size" aria-labelledby="size-title">
+      <div class="head reveal">
+        <p class="eyebrow">Как узнать размер</p>
+        <h2 id="size-title">Размер — это внутренний диаметр <em>в миллиметрах</em></h2>
+        <p class="lead">Размер 17 — значит 17&nbsp;мм внутри. Три способа узнать свой, если под рукой нет мастера. Ошиблись на полразмера — переделаем бесплатно в течение месяца.</p>
+      </div>
+      <div class="sizer reveal">
+        <div class="tabs" role="tablist" aria-label="Способ">
+          <button role="tab" id="t-screen" aria-controls="p-screen" aria-selected="true">Кольцо к экрану</button>
+          <button role="tab" id="t-thread" aria-controls="p-thread" aria-selected="false" tabindex="-1">Нитью</button>
+          <button role="tab" id="t-table" aria-controls="p-table" aria-selected="false" tabindex="-1">Таблица</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="p-screen" aria-labelledby="t-screen">
+          <div class="screen-tool">
+            <div class="step-box">
+              <p class="step-box__n">1 · Подгоните экран</p>
+              <p>Положите банковскую карту горизонтально на рамку и двигайте ползунок, пока верхняя и нижняя линии не совпадут с краями карты.</p>
+              <div class="card-frame" data-card><span>карта</span></div>
+              <input type="range" min="120" max="440" step="1" data-card-range aria-label="Высота рамки под карту">
+            </div>
+            <div class="step-box">
+              <p class="step-box__n">2 · Подгоните круг под кольцо</p>
+              <p>Положите кольцо на круг. Круг должен совпасть с внутренним краем.</p>
+              <div class="ring-circle-wrap"><div class="ring-circle" data-circle></div></div>
+              <input type="range" min="14" max="23" step="0.1" value="17" data-circle-range aria-label="Диаметр круга, мм">
+            </div>
+          </div>
+          <p class="result">Диаметр <b data-dia>17,0 мм</b> → размер <b data-size-out>17</b>
+            <button class="btn btn--line btn--sm" type="button" data-use-size>В заявку</button></p>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="p-thread" aria-labelledby="t-thread" hidden>
+          <ol class="thread-steps">
+            <li>Обмотайте нитью основание пальца, не сильно затягивая.</li>
+            <li>Отметьте место, где нить сошлась, и измерьте линейкой длину.</li>
+            <li>Введите длину — посчитаем размер. Мерить лучше вечером: к вечеру пальцы чуть полнее.</li>
+          </ol>
+          <label class="thread-input">Длина нити, мм<input type="number" inputmode="decimal" min="40" max="75" step="0.5" value="53.5" data-thread></label>
+          <p class="result">Это размер <b data-size-thread>17</b>
+            <button class="btn btn--line btn--sm" type="button" data-use-size-thread>В заявку</button></p>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="p-table" aria-labelledby="t-table" hidden>
+          <div class="table-wrap"><table class="sizes" data-size-table>
+            <thead><tr><th>Размер</th><th>Диаметр, мм</th><th>Окружность, мм</th></tr></thead><tbody></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--line" id="process" aria-labelledby="process-title">
+      <div class="head reveal">
+        <p class="eyebrow">Как создаём кольцо</p>
+        <h2 id="process-title">Пять этапов <em>и две недели</em></h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><img src="img/step-1.webp" width="900" height="1100" alt="Эскиз кольца и 3D-модель" loading="lazy" decoding="async"><p class="step__n">01 · 2–3 дня</p><h3>Эскиз и 3D-модель</h3><p>Обсуждаем идею, рисуем эскиз и модель. Показываем, как кольцо будет сидеть на пальце.</p></li>
+        <li class="step reveal"><img src="img/step-2.webp" width="900" height="1100" alt="Восковая модель кольца" loading="lazy" decoding="async"><p class="step__n">02 · 1 день</p><h3>Восковка</h3><p>Печатаем модель из воска. Можно приехать и примерить её до литья.</p></li>
+        <li class="step reveal"><img src="img/step-3.webp" width="900" height="1100" alt="Литьё металла" loading="lazy" decoding="async"><p class="step__n">03 · 2 дня</p><h3>Литьё</h3><p>Отливаем в выбранном металле. Свой металл можно принести — переплавим с доплатой за пробу.</p></li>
+        <li class="step reveal"><img src="img/step-4.webp" width="900" height="1100" alt="Закрепка камня" loading="lazy" decoding="async"><p class="step__n">04 · 2–3 дня</p><h3>Закрепка и полировка</h3><p>Закрепляем камень в лапки, полируем до зеркала или делаем матовую фактуру.</p></li>
+        <li class="step reveal"><img src="img/step-5.webp" width="900" height="1100" alt="Гравировка внутри кольца" loading="lazy" decoding="async"><p class="step__n">05 · 1–3 дня</p><h3>Гравировка и клеймо</h3><p>Гравируем текст внутри, сдаём изделие на опробование и клеймение. Вручаем в футляре.</p></li>
+      </ol>
+    </section>
+
+    <section class="section" id="collections" aria-labelledby="collections-title">
+      <div class="head head--row reveal">
+        <div>
+          <p class="eyebrow">Коллекции</p>
+          <h2 id="collections-title">Если хочется <em>начать с готового</em></h2>
+        </div>
+        <div class="ribbon-nav">
+          <button type="button" class="round-btn" data-rib="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="round-btn" data-rib="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="ribbon" data-ribbon data-scroller tabindex="0" aria-label="Лента коллекций">
+        <article class="col"><img src="img/col-moon.webp" width="800" height="1000" alt="Гладкое кольцо из жёлтого золота" loading="lazy" decoding="async"><h3>Полнолуние</h3><p>Гладкие обручальные, полукруглый и плоский профиль</p><b>от 38&nbsp;000&nbsp;₽</b></article>
+        <article class="col"><img src="img/col-dew.webp" width="800" height="1000" alt="Тонкое кольцо из белого золота с камнем" loading="lazy" decoding="async"><h3>Роса</h3><p>Тонкие кольца с одним небольшим камнем</p><b>от 43&nbsp;500&nbsp;₽</b></article>
+        <article class="col"><img src="img/col-north.webp" width="800" height="1000" alt="Кольцо с квадратным камнем" loading="lazy" decoding="async"><h3>Север</h3><p>Геометрия: квадратные камни, строгие грани</p><b>от 45&nbsp;500&nbsp;₽</b></article>
+        <article class="col"><img src="img/col-branch.webp" width="800" height="1000" alt="Кольцо из розового золота с овальным камнем" loading="lazy" decoding="async"><h3>Ветвь</h3><p>Розовое золото и овальные камни</p><b>от 42&nbsp;000&nbsp;₽</b></article>
+        <article class="col"><img src="img/col-tide.webp" width="800" height="1000" alt="Серебряное кольцо с сапфиром" loading="lazy" decoding="async"><h3>Прилив</h3><p>Серебро с сапфиром — для тех, кто не любит золото</p><b>от 33&nbsp;800&nbsp;₽</b></article>
+        <article class="col"><img src="img/col-drop.webp" width="800" height="1000" alt="Кольцо с изумрудом в форме капли" loading="lazy" decoding="async"><h3>Капля</h3><p>Камни грушевидной огранки, изумруд и сапфир</p><b>от 69&nbsp;500&nbsp;₽</b></article>
+      </div>
+    </section>
+
+    <section class="section section--line" id="order" aria-labelledby="order-title">
+      <div class="order">
+        <div class="order__side reveal">
+          <p class="eyebrow">Заявка</p>
+          <h2 id="order-title">Расскажите, <em>какое кольцо</em> вы хотите</h2>
+          <p class="lead">Мастер свяжется, уточнит детали и пригласит в мастерскую — посмотреть металлы и камни вживую. Предоплата — после согласования эскиза.</p>
+          <dl class="summary" data-summary></dl>
+        </div>
+        <div class="order__card reveal">
+          <form class="form" data-form novalidate>
+            <label>Имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
+            <label>Телефон или Telegram<input name="contact" autocomplete="tel" placeholder="+7 900 000-00-00 или @ник"></label>
+            <label>Размер<select name="size" data-size-select><option value="">Не знаю — поможем подобрать</option></select></label>
+            <label>Комментарий<textarea name="comment" rows="3" placeholder="Повод, сроки, пожелания — по желанию"></textarea></label>
+            <p class="form__err" data-err role="alert"></p>
+            <button class="btn btn--gold btn--wide" type="submit">Отправить заявку</button>
+          </form>
+          <div class="done" data-done hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m15 24.5 6 6 12-13"/></svg>
+            <h3>Заявка отправлена</h3>
+            <p>Это демо: данные никуда не ушли. В настоящей мастерской мастер написал бы вам в течение дня.</p>
+            <button class="btn btn--line btn--sm" type="button" data-again>Новая заявка</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <a class="logo" href="#top"><img src="img/logo.svg" width="28" height="28" alt=""><span>Луница</span></a>
+      <p>Санкт-Петербург, ул. Огранщиков, 5, мастерская 12<br>Вт–сб, 11:00–20:00, по записи</p>
+      <p><a href="tel:+70000000000">+7 (000) 000-00-00</a><br>Звонки и Telegram</p>
+    </div>
+    <p class="footer__demo">Демо-проект для портфолио. Компания вымышлена.</p>
+  </footer>
+</body>
+</html>

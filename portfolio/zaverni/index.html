@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Заверни — шаурма без кринжа</title>
+  <meta name="description" content="Уличная шаурма «Заверни»: собери свою в конструкторе, возьми хит недели, забери сам или закажи доставку. С 10:00 до 02:00.">
+  <meta name="theme-color" content="#ffd23f">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/hero.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Заверни, наверх"><img src="img/logo.svg" width="40" height="40" alt=""><span>заверни</span></a>
+    <nav class="nav__links" aria-label="Разделы">
+      <a href="#build">Конструктор</a>
+      <a href="#menu">Меню</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+    <button class="cart-btn" type="button" data-cart-open aria-label="Корзина">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L21 7H7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg>
+      <span class="cart-btn__sum" data-cart-sum>Корзина</span>
+      <b class="cart-btn__n" data-cart-count hidden>0</b>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__text">
+        <p class="hero__kicker">Перекусная, 7 · с 10:00 до 02:00</p>
+        <h1 class="hero__title">
+          <span class="paper p-white">Шаурма</span>
+          <span class="paper p-ink">без кринжа</span>
+        </h1>
+        <p class="hero__lead">Мясо с огня, а не из пакета. Лаваш поджариваем на плите, соус не экономим. Собери свою или возьми хит недели.</p>
+        <div class="hero__btns">
+          <a class="btn btn--ink" href="#build">Собрать свою</a>
+          <a class="btn btn--white" href="#menu">Меню</a>
+        </div>
+        <ul class="hero__facts">
+          <li>Самовывоз — 15 мин</li>
+          <li>Доставка — от 25 мин</li>
+          <li>Бесплатно от 990 ₽</li>
+        </ul>
+      </div>
+      <div class="hero__art">
+        <img src="img/hero.webp" width="900" height="900" alt="Шаурма в фирменной бумаге «Заверни»" fetchpriority="high">
+        <span class="sticker s-star">соус<br>не жалеем</span>
+        <span class="sticker s-tag">лаваш<br>хрустит</span>
+        <span class="sticker s-round">с огня 🔥</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__band m-tilt"><div class="marquee__track">
+      <span>без кринжа</span><i>✦</i><span>соус не жалеем</span><i>✦</i><span>лаваш хрустит</span><i>✦</i><span>мясо с огня</span><i>✦</i><span>салфетки бесплатно</span><i>✦</i><span>до 02:00</span><i>✦</i>
+      <span>без кринжа</span><i>✦</i><span>соус не жалеем</span><i>✦</i><span>лаваш хрустит</span><i>✦</i><span>мясо с огня</span><i>✦</i><span>салфетки бесплатно</span><i>✦</i><span>до 02:00</span><i>✦</i>
+    </div></div></div>
+
+    <section class="section" id="build" aria-labelledby="build-title">
+      <div class="head">
+        <h2 class="torn" id="build-title" data-torn>Собери свою шаурму</h2>
+        <p class="head__sub">Тыкай ингредиенты — они сами прыгнут в лаваш. Потом жми «Завернуть».</p>
+      </div>
+      <div class="builder">
+        <div class="board-wrap">
+          <div class="board" data-board>
+            <div class="lavash" data-lavash><div class="fill" data-fill></div></div>
+            <div class="rolled-wrap" data-rolled hidden></div>
+            <span class="board__burst sticker s-star" data-burst hidden>готово!</span>
+          </div>
+          <div class="board__bar">
+            <div class="board__price">
+              <p class="board__label" data-build-name>Итого</p>
+              <p class="board__sum" data-build-price>239 ₽</p>
+            </div>
+            <div class="board__actions" data-actions-build>
+              <button class="btn btn--ink" type="button" data-wrap>Завернуть</button>
+            </div>
+            <div class="board__actions" data-actions-done hidden>
+              <button class="btn btn--red" type="button" data-build-add>В корзину</button>
+              <button class="btn btn--white btn--icon" type="button" data-build-again aria-label="Собрать заново">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <form class="opts" data-opts aria-label="Ингредиенты"></form>
+      </div>
+      <noscript><p class="head__sub">Конструктор работает с включённым JavaScript. Меню ниже — без него.</p></noscript>
+    </section>
+
+    <section class="section section--pink" id="menu" aria-labelledby="menu-title">
+      <div class="head">
+        <h2 class="torn" id="menu-title" data-torn>Хиты недели</h2>
+        <p class="head__sub">Что берут чаще всего. Обновляем по понедельникам — честно, по чекам.</p>
+      </div>
+      <div class="hits" data-hits></div>
+      <h3 class="menu-title">Всё меню</h3>
+      <div class="menu" data-menu></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__band m-tilt-r"><div class="marquee__track">
+      <span>отзывы без фильтров</span><i>★</i><span>почти без фильтров</span><i>★</i><span>салфетки тоже хвалят</span><i>★</i><span>курьер — легенда</span><i>★</i>
+      <span>отзывы без фильтров</span><i>★</i><span>почти без фильтров</span><i>★</i><span>салфетки тоже хвалят</span><i>★</i><span>курьер — легенда</span><i>★</i>
+    </div></div></div>
+
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="head">
+        <h2 class="torn" id="reviews-title" data-torn>Что пишут в личку</h2>
+        <p class="head__sub">Скриншоты переписок. Это демо: чаты и люди вымышлены.</p>
+      </div>
+      <div class="chats">
+        <figure class="chat">
+          <span class="sticker s-demo">демо</span>
+          <div class="chat__top"><span class="ava a1">Л</span><div><b>Лиза</b><small>была недавно</small></div></div>
+          <div class="chat__body">
+            <p class="msg in">взяла сырный краш<br>теперь я сырный краш 🧀<time>21:04</time></p>
+            <p class="msg out">мы так и задумывали<time>21:05</time></p>
+            <p class="msg in">соуса реально не пожалели. куртку тоже 💀<time>21:12</time></p>
+            <p class="msg out">в следующий раз положим две салфетки 🫡<time>21:12</time></p>
+          </div>
+        </figure>
+        <figure class="chat">
+          <span class="sticker s-demo">демо</span>
+          <div class="chat__top"><span class="ava a2">А</span><div><b>Артём</b><small>в сети</small></div></div>
+          <div class="chat__body">
+            <p class="msg in">доставка за 22 минуты. это вообще законно?<time>23:41</time></p>
+            <p class="msg out">абсолютно. курьер просто любит свою работу<time>23:42</time></p>
+            <p class="msg in">острый вайб 10/10<br>глаза плачут, душа поёт<time>23:58</time></p>
+          </div>
+        </figure>
+        <figure class="chat">
+          <span class="sticker s-demo">демо</span>
+          <div class="chat__top"><span class="ava a3">М</span><div><b>Мама</b><small>была в 13:20</small></div></div>
+          <div class="chat__body">
+            <p class="msg in">сынок, что значит «без кринжа»?<time>13:02</time></p>
+            <p class="msg out">это когда всё норм, мам<time>13:03</time></p>
+            <p class="msg in">заказала себе классику. действительно без кринжа 👍<time>13:19</time></p>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <a class="logo" href="#top"><img src="img/logo.svg" width="40" height="40" alt=""><span>заверни</span></a>
+      <p>ул. Перекусная, 7<br>каждый день 10:00–02:00</p>
+      <p><a href="tel:+70000000000">+7 (000) 000-00-00</a><br>самовывоз и доставка</p>
+    </div>
+    <p class="footer__demo">Демо-проект для портфолио. Компания вымышлена.</p>
+  </footer>
+
+  <dialog class="cart" data-cart aria-labelledby="cart-title">
+    <div class="cart__head">
+      <h2 id="cart-title" data-cart-title>Корзина</h2>
+      <form method="dialog"><button class="x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></form>
+    </div>
+    <div class="cart__step" data-cstep="list">
+      <ul class="cart__list" data-cart-list></ul>
+      <p class="cart__empty" data-cart-empty>Пока пусто. Лаваш грустит.</p>
+      <div class="cart__foot" data-cart-foot>
+        <div class="cart__total"><span>Сумма</span><b data-subtotal>0 ₽</b></div>
+        <button class="btn btn--ink btn--wide" type="button" data-checkout>Оформить</button>
+      </div>
+    </div>
+    <form class="cart__step order" data-cstep="form" data-order novalidate hidden>
+      <fieldset class="seg">
+        <legend class="sr-only">Как получить</legend>
+        <input type="radio" name="mode" id="mode-pickup" value="pickup" checked><label for="mode-pickup">Самовывоз</label>
+        <input type="radio" name="mode" id="mode-delivery" value="delivery"><label for="mode-delivery">Доставка</label>
+      </fieldset>
+      <label data-address hidden>Адрес<input name="address" autocomplete="street-address" placeholder="Улица, дом, квартира"></label>
+      <p class="order__pickup" data-pickup-note>Забрать: ул. Перекусная, 7. Окно выдачи справа от входа.</p>
+      <label>Ко времени<select name="time" data-time></select></label>
+      <label>Имя<input name="name" autocomplete="given-name" placeholder="Как подписать заказ"></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+      <div class="cart__sum-rows">
+        <p><span>Заказ</span><span data-o-sub></span></p>
+        <p><span>Доставка</span><span data-o-fee></span></p>
+        <p class="big"><span>Итого</span><span data-o-total></span></p>
+      </div>
+      <p class="order__err" data-err role="alert"></p>
+      <button class="btn btn--red btn--wide" type="submit">Заказать</button>
+      <button class="btn btn--white btn--wide" type="button" data-back>Назад в корзину</button>
+      <p class="order__fine">Оплата при получении — картой или наличными.</p>
+    </form>
+    <div class="cart__step done" data-cstep="done" hidden tabindex="-1">
+      <div class="done__art" data-done-art></div>
+      <h3>Заявка отправлена</h3>
+      <p data-done-text></p>
+      <p class="done__demo">Это демо: заказ никуда не ушёл и шаурма не приедет. Но идею вы поняли.</p>
+      <form method="dialog"><button class="btn btn--ink">Окей</button></form>
+    </div>
+  </dialog>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>колючка — тату-студия</title>
+  <meta name="description" content="Тату-студия «Колючка»: графика, реализм, лайнворк. Работы в формате сторис, цены по размерам, запись к мастеру онлайн.">
+  <meta name="theme-color" content="#0e1621">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top__in">
+      <img class="top__ava" src="img/logo.svg" width="42" height="42" alt="">
+      <div class="top__name">
+        <b>колючка 🌵 тату</b>
+        <span class="mono">4 812 подписчиков</span>
+      </div>
+      <a class="btn btn--neon btn--sm" href="#book">Записаться</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="feed" id="top">
+      <nav class="stories" aria-label="Работы мастеров в сторис" data-stories></nav>
+
+      <article class="post post--pinned">
+        <p class="post__tag mono">📌 закреп</p>
+        <h1 class="post__title">Колючка — тату-студия для тех, кто давно хотел, но&nbsp;стремался спросить</h1>
+        <p>Делаем графику, реализм и лайнворк. Эскиз рисуем под тебя, а не копируем с Pinterest. Консультация бесплатная — приходи с идеей, даже если она пока «что-то типа ветки, но не ветка».</p>
+        <p class="mono post__meta-line">📍 ул. Неоновая, 13, вход со двора · 12:00–22:00 · вт–вс</p>
+        <div class="kb">
+          <a href="#book" class="kb__btn kb__btn--main">Записаться</a>
+          <a href="#works" class="kb__btn">Работы</a>
+          <a href="#price" class="kb__btn">Цены</a>
+          <a href="#first" class="kb__btn">Первая тату</a>
+        </div>
+        <footer class="post__foot mono"><span>👁 12,4K</span><span>12:00</span></footer>
+      </article>
+
+      <article class="post" id="works">
+        <p class="post__tag mono">#работы</p>
+        <h2 class="post__h">Свежие работы — жми, листай как сторис</h2>
+        <div class="grid" data-grid></div>
+        <div class="reacts" data-reacts><button type="button" data-r="🔥">🔥 <span>214</span></button><button type="button" data-r="❤️">❤️ <span>98</span></button><button type="button" data-r="🤯">🤯 <span>41</span></button></div>
+        <footer class="post__foot mono"><span>👁 8,9K</span><span>14:20</span></footer>
+      </article>
+
+      <article class="post" id="masters">
+        <p class="post__tag mono">#мастера</p>
+        <h2 class="post__h">Кто будет колоть</h2>
+        <div class="masters" data-masters></div>
+        <footer class="post__foot mono"><span>👁 6,1K</span><span>вчера</span></footer>
+      </article>
+
+      <article class="post" id="price">
+        <p class="post__tag mono">#прайс</p>
+        <h2 class="post__h">Цены — по размеру, без сюрпризов 💸</h2>
+        <table class="price mono" data-price></table>
+        <p class="post__small">Эскиз входит в цену. Коррекция в течение двух месяцев — бесплатно. Точную стоимость мастер назовёт, когда увидит эскиз и место.</p>
+        <footer class="post__foot mono"><span>👁 15,2K</span><span>пн</span></footer>
+      </article>
+
+      <article class="post" id="first">
+        <p class="post__tag mono">#первая_тату</p>
+        <h2 class="post__h">Первая тату — что нужно знать</h2>
+        <p class="post__small">Тапни по скрытому тексту, чтобы прочитать. Это общие правила студии, а не медицинские советы.</p>
+        <dl class="faq">
+          <div><dt>Перед сеансом</dt><dd><span class="spoiler" tabindex="0" role="button" aria-label="Показать текст">Выспись и нормально поешь. Накануне без алкоголя. Надень одежду, которая открывает место будущей тату и которую не жалко.</span></dd></div>
+          <div><dt>Больно?</dt><dd><span class="spoiler" tabindex="0" role="button" aria-label="Показать текст">Зависит от места. Предплечье и плечо обычно терпимо, рёбра и стопы — ощутимо. Можно просить перерыв, это нормально.</span></dd></div>
+          <div><dt>Уход</dt><dd><span class="spoiler" tabindex="0" role="button" aria-label="Показать текст">Мастер наклеит плёнку и выдаст памятку. Дальше — строго по ней. Пару недель без бани, солярия и долгого купания, тату не чесать.</span></dd></div>
+          <div><dt>Когда сеанс перенесём</dt><dd><span class="spoiler" tabindex="0" role="button" aria-label="Показать текст">Если ты болеешь или на антибиотиках, беременна, есть хронические проблемы с кожей или свёртываемостью крови. В этих случаях сначала к врачу, потом к нам.</span></dd></div>
+          <div><dt>Возраст</dt><dd><span class="spoiler" tabindex="0" role="button" aria-label="Показать текст">Работаем с 18 лет, на сеансе попросим паспорт. Без обид.</span></dd></div>
+        </dl>
+        <div class="reacts"><button type="button" data-r="🙏">🙏 <span>132</span></button><button type="button" data-r="😅">😅 <span>57</span></button></div>
+        <footer class="post__foot mono"><span>👁 21,7K</span><span>12 нояб</span></footer>
+      </article>
+
+      <section class="post post--bot" id="book" aria-labelledby="book-title">
+        <div class="bot__head">
+          <span class="bot__ava" aria-hidden="true">🤖</span>
+          <div><b id="book-title">колючка_запись</b><span class="mono" data-typing>бот</span></div>
+          <button type="button" class="bot__reset mono" data-reset>заново</button>
+        </div>
+        <div class="chat" data-chat aria-live="polite"></div>
+        <div class="bot__input" data-input></div>
+      </section>
+
+      <footer class="foot">
+        <p><b>колючка</b> · ул. Неоновая, 13, вход со двора, 2 этаж · вт–вс 12:00–22:00</p>
+        <p><a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
+        <p class="mono foot__demo">Демо-проект для портфолио. Компания вымышлена.</p>
+      </footer>
+    </main>
+
+    <aside class="side" aria-label="О канале">
+      <div class="side__card">
+        <img src="img/logo.svg" width="88" height="88" alt="">
+        <b>колючка 🌵 тату</b>
+        <p>Тату-студия: графика, реализм, лайнворк. Без пафоса и без «а вы точно уверены?».</p>
+        <dl class="mono">
+          <div><dt>адрес</dt><dd>ул. Неоновая, 13</dd></div>
+          <div><dt>часы</dt><dd>вт–вс, 12–22</dd></div>
+          <div><dt>телефон</dt><dd><a href="tel:+70000000000">+7 (000) 000-00-00</a></dd></div>
+        </dl>
+        <a class="btn btn--neon btn--wide" href="#book">Записаться</a>
+      </div>
+    </aside>
+  </div>
+
+  <dialog class="story" data-story aria-label="Просмотр работ">
+    <div class="story__bg" data-story-bg></div>
+    <div class="story__frame">
+      <div class="story__bars" data-bars></div>
+      <div class="story__head">
+        <span class="sava" data-s-ava></span>
+        <div><b data-s-name></b> <span class="mono" data-s-ago></span><span class="mono story__style" data-s-style></span></div>
+        <button type="button" class="story__x" data-s-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+      <img class="story__img" data-s-img alt="">
+      <button type="button" class="story__tap story__tap--prev" data-s-prev aria-label="Предыдущая работа"></button>
+      <button type="button" class="story__tap story__tap--next" data-s-next aria-label="Следующая работа"></button>
+      <div class="story__cap">
+        <p class="mono" data-s-cap></p>
+        <button type="button" class="btn btn--neon btn--sm" data-s-want>Хочу так же</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

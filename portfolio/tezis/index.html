@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Тезис — юристы для малого бизнеса и частных лиц</title>
+  <meta name="description" content="Юридическое бюро «Тезис»: договоры, споры с контрагентами, взыскание долгов, трудовые споры, банкротство физлиц, регистрация бизнеса. Первая консультация бесплатно — 30 минут.">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav__in">
+      <a class="logo" href="#top" aria-label="Тезис, наверх">
+        <img src="img/logo.svg" width="34" height="34" alt="">
+        <span>Тезис<small>юридическое бюро</small></span>
+      </a>
+      <nav class="nav__links" aria-label="Разделы">
+        <a href="#services">Услуги и цены</a>
+        <a href="#process">Как работаем</a>
+        <a href="#team">Юристы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="nav__phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
+      <a class="btn btn--dark btn--sm" href="#ask">Задать вопрос</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__text">
+        <p class="pill"><span class="pill__dot"></span>Первая консультация бесплатно — 30 минут</p>
+        <h1>Разбираем договоры, споры и долги для малого бизнеса и частных лиц</h1>
+        <p class="hero__lead">Сначала объясняем, что происходит и сколько это будет стоить. Потом — только если вы решите продолжать.</p>
+        <div class="hero__btns">
+          <a class="btn btn--accent" href="#ask">Задать вопрос</a>
+          <a class="btn btn--line" href="#services">Услуги и цены</a>
+        </div>
+        <dl class="facts">
+          <div><dt>11 лет</dt><dd>практики в арбитраже и судах общей юрисдикции</dd></div>
+          <div><dt>2 часа</dt><dd>на ответ по заявке в рабочее время</dd></div>
+          <div><dt>Фикс</dt><dd>цена в договоре до начала работы</dd></div>
+        </dl>
+      </div>
+
+      <figure class="doc reveal" aria-label="Пример: юрист проверяет договор">
+        <div class="doc__paper">
+          <p class="doc__title">Договор поставки № 14/26</p>
+          <div class="doc__lines"><p class="doc__line w90"></p><p class="doc__line w70"></p><p class="doc__line w80"></p></div>
+          <p class="doc__clause"><b>7.2.</b> За просрочку оплаты Покупатель уплачивает неустойку <mark>0,5% в день от суммы задолженности</mark> без ограничения общей суммы.</p>
+          <p class="doc__note n1"><b>п. 7.2</b> 0,5% в день — это 180% годовых. Предложим 0,1% и предел 10%.</p>
+          <div class="doc__lines"><p class="doc__line w85"></p><p class="doc__line w60"></p></div>
+          <p class="doc__clause"><b>9.1.</b> Споры рассматриваются <mark class="m2">в суде по месту нахождения Поставщика</mark>.</p>
+          <p class="doc__note n2"><b>п. 9.1</b> Суд в другом городе — лишние поездки. Просим по месту ответчика.</p>
+          <div class="doc__lines"><p class="doc__line w75"></p><p class="doc__line w40"></p></div>
+        </div>
+        <figcaption class="sr-only">Пример замечаний юриста к договору поставки</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="head reveal">
+        <p class="eyebrow">Услуги и цены</p>
+        <h2 id="services-title">Шесть направлений, в которых мы работаем каждый день</h2>
+        <p class="lead">Цены «от» — для типовой ситуации. Точную стоимость назовём после бесплатной консультации и запишем в договор.</p>
+      </div>
+      <div class="services">
+        <article class="svc reveal">
+          <svg class="svc__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 5h14l6 6v24H10z M24 5v6h6 M15 18h10 M15 23h10 M15 28h6"/></svg>
+          <h3>Договоры</h3>
+          <p>Составим или проверим договор поставки, подряда, аренды, услуг. Покажем риски по пунктам и предложим правки.</p>
+          <div class="svc__foot"><p class="svc__price">от 5&nbsp;000&nbsp;₽</p><p class="svc__term">2–3 рабочих дня</p></div>
+          <button class="btn btn--line btn--sm" type="button" data-topic="Договоры">Обсудить</button>
+        </article>
+        <article class="svc reveal">
+          <svg class="svc__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v28 M12 34h16 M8 12h24 M8 12l-4 10h8z M32 12l-4 10h8z"/></svg>
+          <h3>Споры с контрагентами</h3>
+          <p>Претензия, переговоры, иск в арбитражный суд и сопровождение процесса до решения и апелляции.</p>
+          <div class="svc__foot"><p class="svc__price">от 25&nbsp;000&nbsp;₽</p><p class="svc__term">за первую инстанцию</p></div>
+          <button class="btn btn--line btn--sm" type="button" data-topic="Спор с контрагентом">Обсудить</button>
+        </article>
+        <article class="svc reveal">
+          <svg class="svc__icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="11" width="28" height="18" rx="2"/><path d="M6 17h28 M11 24h6 M26 6l4 5 M14 6l-4 5"/></svg>
+          <h3>Взыскание долгов</h3>
+          <p>Претензия, судебный приказ или иск. После решения — исполнительный лист и работа с приставами.</p>
+          <div class="svc__foot"><p class="svc__price">от 15&nbsp;000&nbsp;₽</p><p class="svc__term">приказ — 1–2 месяца</p></div>
+          <button class="btn btn--line btn--sm" type="button" data-topic="Взыскание долга">Обсудить</button>
+        </article>
+        <article class="svc reveal">
+          <svg class="svc__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="13" r="5"/><circle cx="27" cy="15" r="4"/><path d="M5 32c1-6 5-9 9-9s8 3 9 9 M22 26c1-3 3-5 5-5 3 0 6 3 7 8"/></svg>
+          <h3>Трудовые споры</h3>
+          <p>Для работодателей и сотрудников: увольнение, невыплата зарплаты, проверки трудовой инспекции.</p>
+          <div class="svc__foot"><p class="svc__price">от 10&nbsp;000&nbsp;₽</p><p class="svc__term">досудебно — 2–4 недели</p></div>
+          <button class="btn btn--line btn--sm" type="button" data-topic="Трудовой спор">Обсудить</button>
+        </article>
+        <article class="svc reveal">
+          <svg class="svc__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30h24 M11 30V17 M20 30V17 M29 30V17 M6 17h28L20 7z"/></svg>
+          <h3>Банкротство физлиц</h3>
+          <p>Оценим, подходит ли процедура и какая: через суд или через МФЦ. Сопровождаем до завершения.</p>
+          <div class="svc__foot"><p class="svc__price">от 80&nbsp;000&nbsp;₽</p><p class="svc__term">без госпошлины и вознаграждения управляющего</p></div>
+          <button class="btn btn--line btn--sm" type="button" data-topic="Банкротство физлица">Обсудить</button>
+        </article>
+        <article class="svc reveal">
+          <svg class="svc__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V12l12-6 12 6v22 M15 34v-9h10v9 M14 16h4 M22 16h4"/></svg>
+          <h3>Регистрация бизнеса</h3>
+          <p>ИП или ООО: выбор налогового режима и ОКВЭД, устав, подача документов и открытие счёта.</p>
+          <div class="svc__foot"><p class="svc__price">от 4&nbsp;000&nbsp;₽</p><p class="svc__term">5–7 рабочих дней</p></div>
+          <button class="btn btn--line btn--sm" type="button" data-topic="Регистрация бизнеса">Обсудить</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--navy" id="process" aria-labelledby="process-title">
+      <div class="head reveal">
+        <p class="eyebrow">Как работаем</p>
+        <h2 id="process-title">От заявки до результата — четыре шага</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step__n">1</span><h3>Заявка</h3><p>Оставляете вопрос на сайте, звоните или пишете в Telegram. Юрист отвечает в течение двух часов в рабочее время.</p></li>
+        <li class="step reveal"><span class="step__n">2</span><h3>Консультация</h3><p>30 минут бесплатно — по телефону, видео или в офисе. Смотрим документы, говорим, есть ли смысл идти дальше.</p></li>
+        <li class="step reveal"><span class="step__n">3</span><h3>Договор</h3><p>Записываем объём работ, сроки и фиксированную цену. Оплата по этапам, госпошлины считаем заранее.</p></li>
+        <li class="step reveal"><span class="step__n">4</span><h3>Результат</h3><p>Передаём готовые документы, решение суда или исполнительный лист и объясняем, что делать дальше.</p></li>
+      </ol>
+    </section>
+
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="head reveal">
+        <p class="eyebrow">Юристы</p>
+        <h2 id="team-title">С вами работает тот, кто ведёт дело, а не менеджер</h2>
+      </div>
+      <div class="team">
+        <article class="person reveal">
+          <div class="avatar" aria-hidden="true">АВ</div>
+          <h3>Анна Вольская</h3>
+          <p class="person__role">Управляющий партнёр</p>
+          <dl>
+            <div><dt>Опыт</dt><dd>14 лет</dd></div>
+            <div><dt>Ведёт</dt><dd>Договоры, споры с контрагентами в арбитраже</dd></div>
+          </dl>
+          <p class="person__more">До «Тезиса» восемь лет работала юристом в производственной компании — знает, как договоры читают со стороны бизнеса.</p>
+        </article>
+        <article class="person reveal">
+          <div class="avatar avatar--2" aria-hidden="true">ДК</div>
+          <h3>Дмитрий Карев</h3>
+          <p class="person__role">Старший юрист</p>
+          <dl>
+            <div><dt>Опыт</dt><dd>9 лет</dd></div>
+            <div><dt>Ведёт</dt><dd>Трудовые споры, взыскание долгов</dd></div>
+          </dl>
+          <p class="person__more">Представляет и работодателей, и сотрудников. Отдельно занимается исполнительным производством.</p>
+        </article>
+        <article class="person reveal">
+          <div class="avatar avatar--3" aria-hidden="true">ЕЛ</div>
+          <h3>Екатерина Лунёва</h3>
+          <p class="person__role">Юрист</p>
+          <dl>
+            <div><dt>Опыт</dt><dd>7 лет</dd></div>
+            <div><dt>Ведёт</dt><dd>Банкротство физлиц, регистрация ИП и ООО</dd></div>
+          </dl>
+          <p class="person__more">Помогает разобраться, подходит ли банкротство вообще, и честно говорит, когда лучше договориться с кредитором.</p>
+        </article>
+      </div>
+      <figure class="office reveal">
+        <img src="img/office.webp" width="1600" height="700" alt="Переговорная бюро: стол, стеллаж с папками, окно" loading="lazy" decoding="async">
+        <figcaption>Переговорная на Канцелярской, 12. Консультации — в офисе, по телефону или по видео.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section section--soft" id="faq" aria-labelledby="faq-title">
+      <div class="faq-wrap">
+        <div class="head reveal">
+          <p class="eyebrow">Вопросы</p>
+          <h2 id="faq-title">Что спрашивают перед первой встречей</h2>
+        </div>
+        <div class="faq reveal">
+          <details name="faq" open>
+            <summary>Консультация правда бесплатная?</summary>
+            <p>Да, первые 30 минут — по телефону, видео или в офисе. Если вопрос решился за этот разговор, больше ничего платить не нужно.</p>
+          </details>
+          <details name="faq">
+            <summary>Сколько будет стоить дело целиком?</summary>
+            <p>Называем фиксированную цену после консультации и знакомства с документами и пишем её в договор. Госпошлины, экспертизы и почтовые расходы оплачиваются отдельно — их тоже считаем заранее.</p>
+          </details>
+          <details name="faq">
+            <summary>Вы гарантируете, что выиграете суд?</summary>
+            <p>Нет. Исход решает суд, и честно обещать его никто не может. Мы оцениваем шансы, говорим о рисках и предлагаем досудебный вариант, если он выгоднее.</p>
+          </details>
+          <details name="faq">
+            <summary>Можно работать удалённо, если я в другом городе?</summary>
+            <p>Да. Документы — по почте или в Telegram, договор — через ЭДО или Почтой России. В суды других городов выезжаем или подключаемся онлайн, если суд это позволяет.</p>
+          </details>
+          <details name="faq">
+            <summary>Что взять на консультацию?</summary>
+            <p>Договор, переписку, акты, претензии, решения — всё, что касается ситуации. Если документов нет, начнём с рассказа и подскажем, где их запросить.</p>
+          </details>
+          <details name="faq">
+            <summary>Кто узнает о моём вопросе?</summary>
+            <p>Только юрист, который его ведёт. По запросу подписываем соглашение о неразглашении ещё до консультации.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ask" aria-labelledby="ask-title">
+      <div class="ask">
+        <div class="ask__side reveal">
+          <p class="eyebrow">Задать вопрос</p>
+          <h2 id="ask-title">Опишите ситуацию в двух-трёх предложениях</h2>
+          <p class="lead">Юрист прочитает, перезвонит и назначит бесплатную консультацию. Подробности и документы — уже на ней.</p>
+          <ul class="contacts">
+            <li><span>Телефон</span><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
+            <li><span>Офис</span>Нижний Новгород, ул. Канцелярская, 12, офис 5</li>
+            <li><span>Часы</span>Пн–пт, 9:00–19:00</li>
+          </ul>
+        </div>
+        <div class="ask__card reveal">
+          <form class="form" data-form novalidate>
+            <label>Имя<input name="name" autocomplete="name" required placeholder="Как к вам обращаться"></label>
+            <label>Телефон или Telegram<input name="contact" autocomplete="tel" required placeholder="+7 900 000-00-00 или @ник"></label>
+            <label>Коротко суть вопроса<textarea name="question" rows="4" required maxlength="600" placeholder="Например: поставщик не вернул предоплату 240 000 ₽, договор есть"></textarea></label>
+            <label class="check"><input type="checkbox" name="agree" required><span>Согласен на обработку персональных данных по <button type="button" class="link" data-policy>политике конфиденциальности</button></span></label>
+            <p class="form__err" data-err role="alert"></p>
+            <button class="btn btn--accent btn--wide" type="submit">Отправить вопрос</button>
+          </form>
+          <div class="done" data-done hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m15 24.5 6 6 12-13"/></svg>
+            <h3>Заявка отправлена</h3>
+            <p>Это демо: данные никуда не ушли. В настоящем бюро юрист перезвонил бы в течение двух часов в рабочее время.</p>
+            <button class="btn btn--line btn--sm" type="button" data-again>Задать ещё вопрос</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__in">
+      <a class="logo logo--light" href="#top"><img src="img/logo.svg" width="34" height="34" alt=""><span>Тезис<small>юридическое бюро</small></span></a>
+      <p>Нижний Новгород, ул. Канцелярская, 12, офис 5<br><a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
+      <p class="footer__demo">Демо-проект для портфолио. Компания вымышлена.</p>
+    </div>
+  </footer>
+
+  <dialog class="policy" data-policy-dialog aria-labelledby="policy-title">
+    <h2 id="policy-title">Политика конфиденциальности</h2>
+    <p>Это демо-текст. В заявке мы получаем имя, телефон или Telegram и описание вопроса и используем их только для ответа на этот вопрос. Не передаём третьим лицам и удаляем через 30 дней, если договор не заключён.</p>
+    <form method="dialog"><button class="btn btn--dark btn--sm">Понятно</button></form>
+  </dialog>
+</body>
+</html>
